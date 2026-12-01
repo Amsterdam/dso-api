@@ -33,7 +33,7 @@ jobs:
       run: docker compose exec web python src/manage.py migrate
 
     - name: Import schemas from files and create tables
-      run: docker compose exec web python src/manage.py import_schemas --schema=tests/files/ogc_datasets --create-tables
+      run: docker compose exec web python src/manage.py import_schemas --schema=src/tests/files/ogc_datasets --create-tables
 
     - name: Create mock data
       run: docker compose exec web python src/manage.py create_mock_data --size 20 --exclude None
