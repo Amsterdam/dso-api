@@ -27,19 +27,16 @@ jobs:
       run: docker compose -f "docker-compose.yml" -f "docker-compose.ogc-records-validation.yml" up -d --build
 
     - name: Make migrations
-      run: docker compose exec web python manage.py makemigrations
+      run: docker compose exec web python src/manage.py makemigrations
 
     - name: Migrate
-      run: docker compose exec web python manage.py migrate
+      run: docker compose exec web python src/manage.py migrate
 
-    - name: Import schemas from files
-      run: docker compose exec web python manage.py import_schemas --schema=tests/files/ogc_datasets
-
-    - name: Create tables
-      run: docker compose exec web python manage.py import_schemas --schema=tests/files/ogc_datasets --create-tables
+    - name: Import schemas from files and create tables
+      run: docker compose exec web python src/manage.py import_schemas --schema=tests/files/ogc_datasets --create-tables
 
     - name: Create mock data
-      run: docker compose exec web python manage.py create_mock_data --size 20 --exclude None
+      run: docker compose exec web python src/manage.py create_mock_data --size 20 --exclude None
 
     - name: Restart container
       run: docker compose -f "docker-compose.yml" restart web
