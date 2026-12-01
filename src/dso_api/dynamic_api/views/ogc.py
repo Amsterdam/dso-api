@@ -37,7 +37,6 @@ class OGCConformanceView(APIView):
 
         conformance_list = [
             "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/json",
-            "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
         ]
 
         return Response({"conformsTo": conformance_list})

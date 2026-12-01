@@ -108,7 +108,7 @@ def validate_endpoint(url, endpoint_type):
     """Run the OGC checker against an endpoint."""
     print(f"\n[CHECK] {endpoint_type}: {url}")
 
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603
         [
             "npx",
             "--yes",
