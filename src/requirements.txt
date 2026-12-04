@@ -4,10 +4,10 @@
 #
 #    pip-compile --generate-hashes --no-index --output-file=requirements.txt requirements.in
 #
-amsterdam-schema-tools[django]==9.14.8 \
+amsterdam-schema-tools==9.14.8 \
     --hash=sha256:18484d43fdbb3e469a17c10ee7f1a4ea8f3695d62675b43e5d0a7db360727a57 \
     --hash=sha256:c1f25f0becf924040a7bfb7f3d17d97367d746b263d23f2374a4b1708c3deea8
-    # via -r requirements.in
+    # via -r src/requirements.in
 annotated-types==0.8.0 \
     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
@@ -53,24 +53,24 @@ azure-identity==1.27.0 \
     --hash=sha256:6a4c50e25e8e9a47b324a95ad024897e56cb3c6241e0094e93b126a2bf71edc5 \
     --hash=sha256:92fd2a93c0d2f777dac6c04e5fd7d5734f6643582b983544ef66b4575844e46d
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   azure-monitor-opentelemetry-exporter
 azure-monitor-opentelemetry==1.8.12 \
     --hash=sha256:37e4a71b8b2626417a54c5aa1448a26ccdbdee1082f80233e338817b3b62e624 \
     --hash=sha256:f90fd05a2bb57a5c94a35886d675aa47f26af32c5c79441eae27e65c0a39b9d7
-    # via -r requirements.in
-azure-monitor-opentelemetry-exporter==1.0.0b59 \
-    --hash=sha256:0dfaec6b1aada54a4c8f4572fd1e1da67609459caf418298b5d91b4c67c0282e \
-    --hash=sha256:e831b74132fb899e640cddbb340f0fbfe11937f788715ce3f0acd120c8e91227
+    # via -r src/requirements.in
+azure-monitor-opentelemetry-exporter==1.0.0b60 \
+    --hash=sha256:3193f70adcb9359e6320e704812c775e4918f95115fa2792edae53b2c4ff00c9 \
+    --hash=sha256:68c9ba06e17551975b1ad592cf20f985043ccad5df408b54d43cf2e1c504878c
     # via azure-monitor-opentelemetry
 bandit==1.9.4 \
     --hash=sha256:b589e5de2afe70bd4d53fa0c1da6199f4085af666fde00e8a034f152a52cd628 \
     --hash=sha256:f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e
-    # via -r requirements.in
+    # via -r src/requirements.in
 beautifulsoup4==4.15.0 \
     --hash=sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7 \
     --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
-    # via -r requirements.in
+    # via -r src/requirements.in
 build==1.6.1 \
     --hash=sha256:51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53 \
     --hash=sha256:ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7
@@ -192,7 +192,7 @@ cachebox==5.2.3 \
 cachetools==7.3.0 \
     --hash=sha256:2105787c94619bde7072624fec0fe7b8a08bb7bf6c757c318f8925573c6f07c9 \
     --hash=sha256:3f63fc208410f0c3a3b37883c4903ecdacd6f0b259134e6d2e82debd5b2e01de
-    # via -r requirements.in
+    # via -r src/requirements.in
 certifi==2026.10.23 \
     --hash=sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd \
     --hash=sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1
@@ -485,7 +485,7 @@ click==8.5.0 \
     #   mappyfile
     #   mercantile
     #   pur
-coverage[toml]==7.17.3 \
+coverage==7.17.3 \
     --hash=sha256:0241e03dd65a1edf2e841eb19d8d72dca21ada5c869dcef6c9fde1b166d519a9 \
     --hash=sha256:0837b71a40749d9c4016cf8c51ba8c6153f7dd40cf4dfa287a2f28376fa50917 \
     --hash=sha256:0860a5f27ceccd53ee4070acc182588ed4f15b7401cdcca09d8c0cece9c2ad7d \
@@ -669,7 +669,7 @@ cryptography==50.0.2 \
     --hash=sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb \
     --hash=sha256:fdd28f912fccfec1846a94e2e1e8f9b0012f557f0c46fe4f3eb0d7a87afcf90b
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   azure-identity
     #   jwcrypto
     #   msal
@@ -677,11 +677,11 @@ cryptography==50.0.2 \
 datadiensten-apikeyclient==0.7.7 \
     --hash=sha256:39ed9b9c4ac325fa8c0c2a49de63876723c80be8befae4aa528238904b9f68d1 \
     --hash=sha256:ca9059bff34c536dcb0aaa0839a6fbae412b2856f643a9cba9a5d2f8995f35a9
-    # via -r requirements.in
+    # via -r src/requirements.in
 datapunt-authorization-django==3.1.0 \
     --hash=sha256:087170d1280a8a6aa2ed7bf91beda921b8ebcad574af9d9c6f3c4ed8035391fa \
     --hash=sha256:1b5b41c1288a24d1e3bdba78cec27f0b8d14f00c76a9bd2fce85e76e5816531e
-    # via -r requirements.in
+    # via -r src/requirements.in
 decorator==5.3.1 \
     --hash=sha256:4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82 \
     --hash=sha256:f47fe6fdbd2edd623ecfe36875d37aba411624e2670dd395dddae1358689bb3c
@@ -698,7 +698,7 @@ django==5.2.19 \
     --hash=sha256:5965d974a5218a2b68a11dd1276434707f23886525c23f0598eccedaf4f4ca00 \
     --hash=sha256:ad03d8abc51dbff95ebf34b27123cf0c26a3b62db7ba0cd520783686362533d1
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   datadiensten-apikeyclient
     #   datapunt-authorization-django
@@ -714,16 +714,16 @@ django==5.2.19 \
 django-cors-headers==4.9.0 \
     --hash=sha256:15c7f20727f90044dcee2216a9fd7303741a864865f0c3657e28b7056f61b449 \
     --hash=sha256:fe5d7cb59fdc2c8c646ce84b727ac2bca8912a247e6e68e1fb507372178e59e8
-    # via -r requirements.in
+    # via -r src/requirements.in
 django-coverage-plugin==3.2.2 \
     --hash=sha256:66c9bdb2756762d6bef3510548bb228e1e8465ff1cd2b372775b82624e85e0b4 \
     --hash=sha256:fcc507ee02f3a8f7c1d79b6eba1bafebb4a95b5055801987b715f4f88270c441
-    # via -r requirements.in
+    # via -r src/requirements.in
 django-environ==0.14.0 \
     --hash=sha256:8dbe8a57f0a540ab8abd6f54f230de5e99e3a2c9d797cb9caecb037bca3d47d8 \
     --hash=sha256:b6c48d93b9d2ff8a3ea14099e90c35aa4f101c1b4d5f262dfee0d27b06742ed7
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   datapunt-authorization-django
 django-filter==26.2 \
@@ -734,36 +734,36 @@ django-gisserver==2.6.0 \
     --hash=sha256:5ab2780972a9f567a0fbf0b204eb0cad7817ab9b22111494122e97aaeb15c3e9 \
     --hash=sha256:d552a75def66d2accbffdb45162d04e04e09e61c93bb7982a86c16c85beba85d
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
 django-healthchecks==1.6.0 \
     --hash=sha256:270d03127552f5f8dc962305b5e04beb053b5cdc66e9b8f1688089f177494e0a \
     --hash=sha256:78ea78d6f52ac7a2e815af2d633f62cb23d4beec35db90ae2b97bbb6c2997e05
-    # via -r requirements.in
+    # via -r src/requirements.in
 django-vectortiles==1.0.2 \
     --hash=sha256:579e721b26f6168a029c112c42e2b9290c2209c80f669caf7ea4be446e202715 \
     --hash=sha256:5ea1eb69eb40a0f0fac8979d7b483312145a0af3ac30f7769ee6542e2456214d
-    # via -r requirements.in
+    # via -r src/requirements.in
 djangorestframework==3.18.3 \
     --hash=sha256:446a9b352e7eff630421ab3f2328bd2401b109a9470afa4a31189994911ed030 \
     --hash=sha256:8544bb674846731b1e3c9b309236ee1dc412905a0aa725be2ec193ca950a7d12
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   djangorestframework-csv
     #   djangorestframework-gis
     #   drf-spectacular
 djangorestframework-csv==3.0.2 \
     --hash=sha256:b269b692feda1971e1342f395a21d339c6a16d2961ff64357a9a6188f27af10f \
     --hash=sha256:d1bcfbaaeaa5145af6bb0985a36a5bbf2f853d9961c722f69c7b0c9c3bcc269a
-    # via -r requirements.in
+    # via -r src/requirements.in
 djangorestframework-gis==1.3.0 \
     --hash=sha256:6e39a16f17c62cb4f4e2a6e5c0821fe257a6bf458c48933e07dbc442262ee500 \
     --hash=sha256:f9ab54cf2f737f798fccd1f3b0501377f1053699ca421154cc3fb3edc4856366
-    # via -r requirements.in
+    # via -r src/requirements.in
 drf-spectacular==0.30.0 \
     --hash=sha256:006cf5921ebe20a9bd24f7c846261ebbf78780be5961b0d6e87afaa82afd62ff \
     --hash=sha256:53e79e7ba00e240441b63c32273754a5368e4c2ab44a19f2595277cc1cd559c9
-    # via -r requirements.in
+    # via -r src/requirements.in
 factory-boy==3.3.3 \
     --hash=sha256:1c39e3289f7e667c4285433f305f8d506efc2fe9c73aaea4151ebd5cdea394fc \
     --hash=sha256:866862d226128dfac7f2b4160287e899daf54f2612778327dd03d0e2cb1e3d03
@@ -776,25 +776,25 @@ flake8==7.5.0 \
     --hash=sha256:0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4 \
     --hash=sha256:637ea1a443a78ed6ee461725cdf71ca93bc5cde0abf25436dbebdc3880b4e078
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   flake8-colors
     #   flake8-debugger
     #   flake8-raise
 flake8-blind-except==0.2.1 \
     --hash=sha256:f25a575a9dcb3eeb3c760bf9c22db60b8b5a23120224ed1faa9a43f75dd7dd16
-    # via -r requirements.in
+    # via -r src/requirements.in
 flake8-colors==0.1.9 \
     --hash=sha256:35a5483a7d156d0438b402faea2fefe45b411571ce5dc93ba28670fd9429cc46 \
     --hash=sha256:e80ed1839dc151730adc51207e632823aa1f393d6db32897ffd0e60dceecfd9f
-    # via -r requirements.in
+    # via -r src/requirements.in
 flake8-debugger==4.1.2 \
     --hash=sha256:0a5e55aeddcc81da631ad9c8c366e7318998f83ff00985a49e6b3ecf61e571bf \
     --hash=sha256:52b002560941e36d9bf806fca2523dc7fb8560a295d5f1a6e15ac2ded7a73840
-    # via -r requirements.in
+    # via -r src/requirements.in
 flake8-raise==0.0.5 \
     --hash=sha256:0a9890e16b851402d9b0d4fafe6c34890eab73835a2c2079c3850a25be575623 \
     --hash=sha256:df26e5c542a58c8f8786d978e18ad7e54126a0ef5c6241c35dafaca7e2bbb808
-    # via -r requirements.in
+    # via -r src/requirements.in
 fqdn==1.6.0 \
     --hash=sha256:6c793c312ccfa29981e1135b3ef5e1277ebe639731a6b0f7350d90e96e63f0b4 \
     --hash=sha256:e39bf62e2a9481aa2cb780554fdfd944dd8ee5f230eb831684d539cbafed8de2
@@ -921,11 +921,11 @@ jsonpointer==3.12 \
     --hash=sha256:7a3dcc11b64053eaa9c549e85e413f8d40a075215f793a331bed9182a14251ae \
     --hash=sha256:89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19
     # via jsonschema
-jsonschema[format]==4.26.0 \
+jsonschema==4.26.0 \
     --hash=sha256:0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326 \
     --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   drf-spectacular
     #   mappyfile
@@ -1113,12 +1113,12 @@ lru-dict==1.4.1 \
     --hash=sha256:ffad2758ce21d8fd6f0ae2628b31330732db8429a4b5994d2e107bed0ee11e68 \
     --hash=sha256:ffbb4eedc45eb629ca073795c53bf8de935a39cb58014b6af3487098d2f19098
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   django-gisserver
 mapbox-vector-tile==2.2.0 \
     --hash=sha256:9fbf2e94890429ccdaf8e047019dccadd9deb03f5b2ae9b5c5561d27a20a0eb3 \
     --hash=sha256:d26ad320ade60cc6c0b66edc6ee4b6f53663aedf0b444b115c6ba68e9ba1e6d1
-    # via -r requirements.in
+    # via -r src/requirements.in
 mappyfile==1.2.0 \
     --hash=sha256:0b875a35035f6fc712b153b134de27bdcbb42f732a5a05801c9bead7a123fa72 \
     --hash=sha256:62698b7c4d10662948912f9466ea2cfa4ddf94038a20a7cd91e00e40641d7bb9
@@ -1126,7 +1126,7 @@ mappyfile==1.2.0 \
 markdown==3.11.3 \
     --hash=sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e \
     --hash=sha256:e1a31a112232504d753e5c01bb8c2de90d3f0ba986b063e10770cf7695b09e73
-    # via -r requirements.in
+    # via -r src/requirements.in
 markdown-it-py==4.3.0 \
     --hash=sha256:7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa \
     --hash=sha256:91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa
@@ -1300,19 +1300,19 @@ more-ds==0.0.6 \
     --hash=sha256:777df5b01e3a492ccccd4058156e7d916013e02e85248a8b2c2ca1d1ab13789b \
     --hash=sha256:931d6913beebcf9c4e8155b6b58eef3fc94f000c5b6fb838261b2c0c8886b69c
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
 more-itertools==11.1.0 \
     --hash=sha256:48e8f4d9e7e5878571ecf6f2b4e57634f93cd474cc8cfbd2376f2d11b396e30d \
     --hash=sha256:4b65538ae22f6fed0ce4874efd317463a7489796a0939fa66824dd542125a192
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
 msal==1.39.0 \
     --hash=sha256:2d2577886906cd7293850dffa2da29119966c213bfc6ec0cecf8bf7621e1ca77 \
     --hash=sha256:6ab7de335e6d7f5717e2c7e1dbf86e4dda2f6acf3c56773b78dc53ebc6395b5f
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   azure-identity
     #   msal-extensions
 msal-extensions==1.3.1 \
@@ -1391,7 +1391,7 @@ numpy==2.5.4 \
     --hash=sha256:fe4d21ab149f15e4e6043dfb0de87e6e5f34ac176cde83060e9802981fca2ac2 \
     --hash=sha256:ffa6ce09a1c6a08e9667dd9c97aa0b14184e8d18f2a14b78b2a2328c9147f076
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   shapely
 oauthlib==4.0.1 \
     --hash=sha256:3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7 \
@@ -1404,12 +1404,12 @@ openapi-schema-validator==0.9.0 \
 openapi-spec-validator==0.9.0 \
     --hash=sha256:222fecffc7714f6d0a6ad62c0e4b66cc2b7dbfafb7b93acfc6c308abbdb51af8 \
     --hash=sha256:6d648cff6490ebb799dcfe273792f2941c050158854c721f086599d845da78b8
-    # via -r requirements.in
+    # via -r src/requirements.in
 opentelemetry-api==1.45.2 \
     --hash=sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34 \
     --hash=sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   azure-core-tracing-opentelemetry
     #   azure-monitor-opentelemetry-exporter
     #   opentelemetry-instrumentation
@@ -1479,7 +1479,7 @@ opentelemetry-instrumentation-logging==0.66b2 \
 opentelemetry-instrumentation-psycopg==0.66b2 \
     --hash=sha256:23bb8b81bb0faacabf7f2c41ed05f0e7ee45f992546097d2403f33f8a5e09df8 \
     --hash=sha256:d149293a6a1174d6edcf9c7d35ff1b30614fe60c55a9148610ac5c18ea07d28b
-    # via -r requirements.in
+    # via -r src/requirements.in
 opentelemetry-instrumentation-psycopg2==0.66b2 \
     --hash=sha256:08db51d772d4653a1cf41ab7764b8760460763d776cd250c5e27d6094546bf4e \
     --hash=sha256:3f27a6e7c5688a691d2c6d3be3f93c39c0877b9819d035403019cd61767a1bd1
@@ -1608,7 +1608,7 @@ orjson==3.13.0 \
     --hash=sha256:fb8644dc6d705e1269ed2842bf4dbe2b4e50d670de503bf79d5cef3a5148a4c7 \
     --hash=sha256:fbbad6b9b1da43f25c1f5b20cd5a268e028a2fc95d5a8d1ade6059973bc71584
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   django-gisserver
 packaging==26.3 \
@@ -1680,11 +1680,11 @@ psycopg==3.3.6 \
     --hash=sha256:a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631 \
     --hash=sha256:c081f2250df751a943036e42db6df4571c66cd0aabe8291a7a506512b12007d2
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
 pur==7.4.0 \
     --hash=sha256:f8bf2ae9a5be10b152cb5e7107000467a95f64435ba30d0e9a6f3c31a3af8568
-    # via -r requirements.in
+    # via -r src/requirements.in
 pyclipper==1.4.0 \
     --hash=sha256:0a4d2736fb3c42e8eb1d38bf27a720d1015526c11e476bded55138a977c17d9d \
     --hash=sha256:0b74a9dd44b22a7fd35d65fb1ceeba57f3817f34a97a28c3255556362e491447 \
@@ -1897,16 +1897,15 @@ pygments==2.21.0 \
     --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9 \
     --hash=sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   pytest
     #   rich
-pyjwt[crypto]==2.15.0 \
+pyjwt==2.15.0 \
     --hash=sha256:7a3742debf6b879e912dbb9819ceec1594be812452b78c5f2e2dfc56564954f8 \
     --hash=sha256:b11c5f9791d7bf51c2b39a81ed669f6b2dbbd669df2942f6c60167e9e3d1abe4
     # via
     #   datadiensten-apikeyclient
     #   msal
-    #   pyjwt
 pyproj==3.8.0 \
     --hash=sha256:01a1601da9c6ad247a12d304f96f9e0b4ddd00b307636341c136442a70c5e218 \
     --hash=sha256:0556ce011e1530aea2084a12e39dc9c6ccd25a16c1db5457f39bf83161e7c301 \
@@ -1964,7 +1963,7 @@ pyproj==3.8.0 \
     --hash=sha256:faa68c0996bdd3fd997d86c676e758b72a96209ab14b7c5e8b8dcf3b23f85881 \
     --hash=sha256:fe26eb69e78f8b8d30ee67a6a6cfc172dd6085bc2c164a7143568138cb3a5a39
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   django-gisserver
 pyproject-hooks==1.3.3 \
     --hash=sha256:5fc53fdac9f7bd63fbcdc868fb5f90b4784d78a53a3d3388cd738b807441a20b \
@@ -1974,17 +1973,17 @@ pytest==9.2.0 \
     --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588 \
     --hash=sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   pytest-cov
     #   pytest-django
 pytest-cov==7.1.0 \
     --hash=sha256:30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2 \
     --hash=sha256:a0461110b7865f9a271aa1b51e516c9a95de9d696734a2f71e3e78f46e1d4678
-    # via -r requirements.in
+    # via -r src/requirements.in
 pytest-django==4.14.0 \
     --hash=sha256:26787dd3f422cfbab8f55b80a776e2edea7a11092cb74e960bef1312515708ef \
     --hash=sha256:c533b08d89cc675efcd5398eea270b34547e35f9a3608e2c9748dd88428ea187
-    # via -r requirements.in
+    # via -r src/requirements.in
 python-dateutil==3.0.0 \
     --hash=sha256:3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd \
     --hash=sha256:7ebcb3c29a92f3ceafe79a7a48a5c45677e9e004bbeec5742ac0bbb00560b7a2
@@ -1998,16 +1997,16 @@ python-dotenv==1.2.4 \
 python-json-logger==4.2.0 \
     --hash=sha256:158a52126fcd6869e09574d2b66272666f3dc8f468c62637ef9a1fa883719cb9 \
     --hash=sha256:e371ebe22ec01e289850102091a2b1f6fc9e655c7f1f5f29073936756c290afa
-    # via -r requirements.in
+    # via -r src/requirements.in
 python-owasp-zap-v2-4==0.1.0 \
     --hash=sha256:2af4252320b3b77a38712081422688e676e038306cf1f2792feed811235afa8b \
     --hash=sha256:d4dc00387b0089d81683be01b8272577ad39fb47674377f65c7da0fd30b8abe9
-    # via -r requirements.in
+    # via -r src/requirements.in
 python-string-utils==1.0.0 \
     --hash=sha256:dcf9060b03f07647c0a603408dc8b03f807f3b54a05c6e19eb14460256fac0cb \
     --hash=sha256:f1a88700baf99db1a9b6953f44181ad9ca56623c81e257e6009707e2e7851fa4
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
 pyyaml==6.0.3 \
     --hash=sha256:00c4bdeba853cc34e7dd471f16b4114f4162dc03e6b7afcc2128711f0eca823c \
@@ -2103,7 +2102,7 @@ requests==2.34.2 \
     --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 \
     --hash=sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   azure-core
     #   datadiensten-apikeyclient
@@ -2323,7 +2322,7 @@ shapely==2.1.2 \
     --hash=sha256:fe7b77dc63d707c09726b7908f575fc04ff1d1ad0f3fb92aec212396bc6cfe5e \
     --hash=sha256:fe9627c39c59e553c90f5bc3128252cb85dc3b3be8189710666d2f8bc3a5503e
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   amsterdam-schema-tools
     #   mapbox-vector-tile
 six==1.17.0 \
@@ -2435,7 +2434,9 @@ typing-inspection==0.4.5 \
 tzdata==2026.6 \
     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
-    # via arrow
+    # via
+    #   arrow
+    #   python-dateutil
 uri-template==1.3.0 \
     --hash=sha256:0e00f8eb65e18c7de20d595a14336e9f337ead580c70934141624b6d1ffdacc7 \
     --hash=sha256:a44a133ea12d44a0c0f06d7d42a52d71282e77e2f937d8abd5655b8d56fc1363
@@ -2448,22 +2449,22 @@ urllib3==2.8.0 \
     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
     --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
     # via
-    #   -r requirements.in
+    #   -r src/requirements.in
     #   requests
 urllib3-mock==0.3.3 \
     --hash=sha256:702c90042920d771c9902b7b5b542551cc57f259078f4eada47ab4e8cdd11f1a \
     --hash=sha256:b210037029ac96beac4f3e7b54f466c394b060525ea5a824803d5f5ed14558f1
-    # via -r requirements.in
+    # via -r src/requirements.in
 uwsgi==2.0.31 \
     --hash=sha256:e8f8b350ccc106ff93a65247b9136f529c14bf96b936ac5b264c6ff9d0c76257
-    # via -r requirements.in
+    # via -r src/requirements.in
 uwsgi-readiness-check==0.2.0 \
     --hash=sha256:b8c4bfba260ec6f1937ca8d8968f2415aba82428637da17653fc04a3378d752e \
     --hash=sha256:e7a2b5a94407193bc876efd28157a45833cb69c372f7684004fa729eca2f1ab0
-    # via -r requirements.in
+    # via -r src/requirements.in
 uwsgitop==0.12 \
     --hash=sha256:4f9330951f0fb9633226de36cf0c28c04dcf323efab608834aa81f638b6019b2
-    # via -r requirements.in
+    # via -r src/requirements.in
 webcolors==25.10.0 \
     --hash=sha256:032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d \
     --hash=sha256:62abae86504f66d0f6364c2a8520de4a0c47b80c03fc3a5f1815fedbef7c19bf
@@ -2471,7 +2472,7 @@ webcolors==25.10.0 \
 whitenoise==6.12.0 \
     --hash=sha256:f723ebb76a112e98816ff80fcea0a6c9b8ecde835f8ddda25df7a30a3c2db6ad \
     --hash=sha256:fc5e8c572e33ebf24795b47b6a7da8da3c00cff2349f5b04c02f28d0cc5a3cc2
-    # via -r requirements.in
+    # via -r src/requirements.in
 wrapt==2.5.2 \
     --hash=sha256:01ace38a377198e0b981b027a46cbdb5502d0123bd39c1a0f60a83a5eab7698e \
     --hash=sha256:035cd71e2aadfc0ad366ab4785b49e62093370885ea4b527b61b308b7a92ff14 \
@@ -2586,4 +2587,4 @@ zaproxy==0.6.0 \
 zipp==4.1.2 \
     --hash=sha256:b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d \
     --hash=sha256:cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f
-    # via -r requirements.in
+    # via -r src/requirements.in
