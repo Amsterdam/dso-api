@@ -80,7 +80,7 @@ dev = [
     "django-extensions==4.1",
     "tomli==2.5.0",
     "debugpy==1.8.22",
-    "ty==0.0.112",
+    "ty==1.0.0",
 ]
 docs = [
     "Sphinx>=8.1.3",
