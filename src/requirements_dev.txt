@@ -33,7 +33,7 @@ azure-core==1.41.0
     #   msrest
 azure-core-tracing-opentelemetry==1.0.0b13
     # via azure-monitor-opentelemetry
-azure-identity==1.27.0
+azure-identity==1.27.1
     # via
     #   -r requirements.in
     #   azure-monitor-opentelemetry-exporter
@@ -55,7 +55,7 @@ cachebox==5.2.3
     # via deepdiff
 cachetools==7.3.0
     # via -r requirements.in
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   django-healthchecks
     #   msrest
@@ -65,7 +65,7 @@ cffi==2.1.1
     # via cryptography
 cfgv==3.5.0
     # via pre-commit
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 click==8.5.0
     # via
@@ -75,7 +75,7 @@ click==8.5.0
     #   mercantile
     #   pip-tools
     #   pur
-coverage[toml]==7.17.3
+coverage[toml]==7.18.0
     # via
     #   django-coverage-plugin
     #   pytest-cov
@@ -92,7 +92,7 @@ datapunt-authorization-django==3.1.0
     # via -r requirements.in
 debugpy==1.8.22
     # via -r requirements_dev.in
-decorator==5.3.1
+decorator==5.3.2
     # via jsonpath-rw
 deepdiff==9.1.0
     # via amsterdam-schema-tools
@@ -154,9 +154,9 @@ drf-spectacular==0.30.0
     # via -r requirements.in
 factory-boy==3.3.3
     # via amsterdam-schema-tools
-faker==40.54.0
+faker==40.69.0
     # via factory-boy
-filelock==4.3.0
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -182,7 +182,7 @@ greenlet==3.5.6
     # via sqlalchemy
 identify==2.6.20
     # via pre-commit
-idna==3.20
+idna==3.21
     # via
     #   jsonschema
     #   requests
@@ -216,7 +216,7 @@ jsonschema-specifications==2025.9.1
     # via
     #   jsonschema
     #   openapi-schema-validator
-jwcrypto==1.6.1
+jwcrypto==1.6.3
     # via datapunt-authorization-django
 lark==1.3.1
     # via mappyfile
@@ -340,7 +340,7 @@ opentelemetry-instrumentation-wsgi==0.66b2
     # via
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-flask
-opentelemetry-resource-detector-azure==0.3.0
+opentelemetry-resource-detector-azure==0.4.0
     # via azure-monitor-opentelemetry
 opentelemetry-sdk==1.45.2
     # via
@@ -380,7 +380,7 @@ orjson==3.13.0
     #   -r requirements.in
     #   amsterdam-schema-tools
     #   django-gisserver
-packaging==26.3
+packaging==26.4
     # via
     #   black
     #   build
@@ -398,9 +398,9 @@ pause==0.3
     # via datadiensten-apikeyclient
 pg-grant==0.4.0
     # via amsterdam-schema-tools
-pip-tools==7.6.2
+pip-tools==7.7.0
     # via -r requirements_dev.in
-platformdirs==4.14.5
+platformdirs==4.14.9
     # via
     #   black
     #   virtualenv
@@ -430,15 +430,15 @@ pycodestyle==2.15.0
     #   flake8-debugger
 pycparser==3.12
     # via cffi
-pydantic==2.14.3
+pydantic==2.14.4
     # via
     #   datapunt-authorization-django
     #   openapi-schema-validator
     #   openapi-spec-validator
     #   pydantic-settings
-pydantic-core==2.50.4
+pydantic-core==2.50.5
     # via pydantic
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
     # via
     #   openapi-schema-validator
     #   openapi-spec-validator
@@ -449,7 +449,7 @@ pygments==2.21.0
     #   -r requirements.in
     #   pytest
     #   rich
-pyjwt[crypto]==2.15.0
+pyjwt[crypto]==2.15.1
     # via
     #   datadiensten-apikeyclient
     #   msal
@@ -478,7 +478,7 @@ python-dateutil==3.0.0
     # via
     #   amsterdam-schema-tools
     #   arrow
-python-discovery==1.9.5
+python-discovery==1.9.9
     # via virtualenv
 python-dotenv==1.2.4
     # via pydantic-settings
@@ -492,7 +492,7 @@ python-string-utils==1.0.0
     #   amsterdam-schema-tools
 pytokens==0.4.1
     # via black
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   bandit
     #   drf-spectacular
@@ -546,7 +546,7 @@ six==1.17.0
     #   python-dateutil
     #   rfc3339-validator
     #   zaproxy
-soupsieve==4.1.1
+soupsieve==4.1.4
     # via beautifulsoup4
 sqlalchemy==2.0.55
     # via
@@ -601,7 +601,7 @@ uwsgi-readiness-check==0.2.0
     # via -r requirements.in
 uwsgitop==0.12
     # via -r requirements.in
-virtualenv==21.15.6
+virtualenv==21.15.14
     # via pre-commit
 webcolors==25.10.0
     # via jsonschema
