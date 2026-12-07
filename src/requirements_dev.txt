@@ -39,7 +39,7 @@ azure-identity==1.27.0
     #   azure-monitor-opentelemetry-exporter
 azure-monitor-opentelemetry==1.8.12
     # via -r requirements.in
-azure-monitor-opentelemetry-exporter==1.0.0b59
+azure-monitor-opentelemetry-exporter==1.0.0b60
     # via azure-monitor-opentelemetry
 bandit==1.9.4
     # via -r requirements.in

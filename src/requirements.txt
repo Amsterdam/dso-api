@@ -59,9 +59,9 @@ azure-monitor-opentelemetry==1.8.12 \
     --hash=sha256:37e4a71b8b2626417a54c5aa1448a26ccdbdee1082f80233e338817b3b62e624 \
     --hash=sha256:f90fd05a2bb57a5c94a35886d675aa47f26af32c5c79441eae27e65c0a39b9d7
     # via -r src/requirements.in
-azure-monitor-opentelemetry-exporter==1.0.0b59 \
-    --hash=sha256:0dfaec6b1aada54a4c8f4572fd1e1da67609459caf418298b5d91b4c67c0282e \
-    --hash=sha256:e831b74132fb899e640cddbb340f0fbfe11937f788715ce3f0acd120c8e91227
+azure-monitor-opentelemetry-exporter==1.0.0b60 \
+    --hash=sha256:3193f70adcb9359e6320e704812c775e4918f95115fa2792edae53b2c4ff00c9 \
+    --hash=sha256:68c9ba06e17551975b1ad592cf20f985043ccad5df408b54d43cf2e1c504878c
     # via azure-monitor-opentelemetry
 bandit==1.9.4 \
     --hash=sha256:b589e5de2afe70bd4d53fa0c1da6199f4085af666fde00e8a034f152a52cd628 \
