@@ -112,7 +112,7 @@ def validate_endpoint(url, endpoint_type):
         [
             "npx",
             "--yes",
-            "@geonovum/ogc-checker@latest",
+            "@geonovum/ogc-checker@1.4.1",
             "validate",
             "--standard",
             "ogc-api-records",
