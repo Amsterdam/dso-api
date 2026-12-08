@@ -31,7 +31,7 @@ from django.conf import settings
 from django.core import checks
 from django.core.exceptions import ImproperlyConfigured
 from django.db import connection
-from django.urls import NoReverseMatch, URLPattern, path, reverse
+from django.urls import NoReverseMatch, URLPattern, path, re_path, reverse
 from django.views.generic import RedirectView
 from rest_framework.routers import Route
 from schematools.contrib.django.factories import remove_dynamic_models
@@ -563,8 +563,8 @@ class DynamicRouter(NestedDefaultRouter):
     def _build_ogc_views(self, datasets: Iterable[Dataset]) -> list[URLPattern]:
         """Build the ogc views per dataset"""
         results = [
-            path(
-                "/ogc/records/collections",
+            re_path(
+                r"/ogc/records/collections/?$",
                 OGCRecordsCollectionView.as_view(),
                 name="ogc-records-list",
             )
@@ -573,8 +573,8 @@ class DynamicRouter(NestedDefaultRouter):
         for dataset in datasets:
             dataset_id = dataset.schema.id  # not dataset.name which is mangled.
             results.append(
-                path(
-                    f"/ogc/records/collections/{dataset.path}",
+                re_path(
+                    rf"/ogc/records/collections/{dataset.path}/?$",
                     OGCRecordsCollectionDetailView.as_view(),
                     name="ogc-records-detail",
                     kwargs={

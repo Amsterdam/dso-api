@@ -2,6 +2,30 @@ import pytest
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    "ogc_url",
+    [
+        "/v1/ogc",
+        "/v1/ogc/",
+        "/v1/ogc/records",
+        "/v1/ogc/records/",
+        "/v1/ogc/records/conformance",
+        "/v1/ogc/records/conformance/",
+        "/v1/ogc/records/collections",
+        "/v1/ogc/records/collections/",
+        "/v1/ogc/records/collections/afvalwegingen",
+        "/v1/ogc/records/collections/afvalwegingen/",
+        "/v1/ogc/records/collections/afvalwegingen/items",
+        "/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
+    ],
+)
+def test_ogc_routes_accept_optional_trailing_slash(api_client, afval_container, ogc_url):
+    response = api_client.get(ogc_url)
+
+    assert response.status_code == 200, response.content
+
+
+@pytest.mark.django_db
 class TestOGCIndexView:
     def test_ogc_index_view(self, api_client):
         ogc_url = "/v1/ogc"
