@@ -9,8 +9,8 @@ from types import GeneratorType
 
 import orjson
 from django.conf import settings
-from django.http import HttpRequest
-from django.urls import reverse
+from django.http import Http404, HttpRequest
+from django.urls import NoReverseMatch, reverse
 from django.utils.timezone import get_current_timezone
 from rest_framework import renderers
 from rest_framework.relations import HyperlinkedRelatedField
@@ -129,24 +129,27 @@ class BrowsableAPIRenderer(RendererMixin, renderers.BrowsableAPIRenderer):
 
         if dataset_id := getattr(context["view"], "dataset_id", False):
             dataset_version = context["view"].dataset_version
-            if dataset_version == DEFAULT:
-                context["dataset_url"] = reverse(
-                    "dynamic_api:openapi",
-                    kwargs={"dataset_name": dataset_id},
-                )
-                context["docs_url"] = reverse(
-                    "dynamic_api:docs-dataset",
-                    kwargs={"dataset_name": dataset_id},
-                )
-            else:
-                context["dataset_url"] = reverse(
-                    "dynamic_api:openapi-version",
-                    kwargs={"dataset_name": dataset_id, "dataset_version": dataset_version},
-                )
-                context["docs_url"] = reverse(
-                    "dynamic_api:docs-dataset-version",
-                    kwargs={"dataset_name": dataset_id, "dataset_version": dataset_version},
-                )
+            try:
+                if dataset_version == DEFAULT:
+                    context["dataset_url"] = reverse(
+                        "dynamic_api:openapi",
+                        kwargs={"dataset_name": dataset_id},
+                    )
+                    context["docs_url"] = reverse(
+                        "dynamic_api:docs-dataset",
+                        kwargs={"dataset_name": dataset_id},
+                    )
+                else:
+                    context["dataset_url"] = reverse(
+                        "dynamic_api:openapi-version",
+                        kwargs={"dataset_name": dataset_id, "dataset_version": dataset_version},
+                    )
+                    context["docs_url"] = reverse(
+                        "dynamic_api:docs-dataset-version",
+                        kwargs={"dataset_name": dataset_id, "dataset_version": dataset_version},
+                    )
+            except NoReverseMatch:
+                raise Http404
         # Fix response content-type when it's filled in by the exception_handler
         response = renderer_context["response"]
         if response.content_type:
