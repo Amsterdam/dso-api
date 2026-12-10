@@ -31,7 +31,7 @@ Database Setup
 DSO-API talks to a PostgreSQL instance that contains its data.
 The database endpoint can be configured in the environment::
 
-    DATABASE_URL=postgres://dataservices:insecure@localhost:5416/dataservices
+    DATABASE_URL=postgres://dataservices:insecure@localhost:5450/dataservices
 
 .. tip::
     To make sure the environment variables are automatically set
@@ -52,7 +52,7 @@ instead of simply ``localhost``.
 
 Eg, something like::
 
-    export DATABASE_URL=postgres://dataservices:insecure@<vm_ip_addr>:5415/dataservices
+    export DATABASE_URL=postgres://dataservices:insecure@<vm_ip_addr>:5450/dataservices
 
 Using a local PostgreSQL server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

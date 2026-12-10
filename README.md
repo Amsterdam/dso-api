@@ -20,7 +20,9 @@ Run docker compose:
     docker compose up
 ```
 
-Navigate to `localhost:8090`.
+Navigate to `localhost:8050`. PostgreSQL is available on host port `5450`.
+The debug override exposes debugpy on host port `8051`; the OpenAPI test
+override exposes its schema server on host port `8052`.
 
 The Dockerfile and build context are at the repository root. To build the
 production image directly, run `docker build -t dso-api .` from there.
