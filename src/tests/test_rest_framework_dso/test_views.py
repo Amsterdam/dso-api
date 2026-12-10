@@ -627,6 +627,26 @@ class TestExceptionHandler:
 
     @staticmethod
     @pytest.mark.django_db
+    def test_expand_with_unknown_field_in_fields(api_client):
+        """Prove an unknown _fields value with _expand=true returns a validation error."""
+        api_client.raise_request_exception = False
+        response = api_client.get(
+            "/v1/movies",
+            data={"_expand": "true", "_fields": "unknownField"},
+        )
+        assert response.status_code == 400
+        assert response["content-type"] == "application/problem+json"
+        data = read_response_json(response)
+
+        assert data == {
+            "type": "urn:apiexception:parse_error",
+            "title": "Malformed request.",
+            "detail": "Field unknownField from _fields is not a valid field for this dataset.",
+            "status": 400,
+        }
+
+    @staticmethod
+    @pytest.mark.django_db
     def test_coordinate_conversion_fail(api_client, api_rf):
         """Prove that some errors will be properly displayed as human readable.
 
