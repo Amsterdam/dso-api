@@ -2,7 +2,7 @@ import logging
 
 from django.utils.functional import cached_property
 from django.views.generic import TemplateView
-from rest_framework.renderers import JSONRenderer
+from rest_framework.renderers import JSONRenderer, TemplateHTMLRenderer
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -42,8 +42,10 @@ class OGCConformanceView(APIView):
         return Response({"conformsTo": conformance_list})
 
 
-class OGCRecordsIndexView(TemplateView):
+class OGCRecordsIndexView(APIView):
     """Overview of OGC Records endpoints."""
+
+    renderer_classes = [JSONRenderer, TemplateHTMLRenderer]
 
     template_name = "dso_api/dynamic_api/ogc_records.html"
     name = "OGC records"
@@ -56,6 +58,29 @@ class OGCRecordsIndexView(TemplateView):
         context["collection_url"] = f"{base}/v1/ogc/records/collections"
 
         return context
+
+    def get(self, request, *args, **kwargs):
+        base = self.request.build_absolute_uri("/").rstrip("/")
+
+        links_list = [
+            {
+                "rel": "conformance",
+                "href": f"{base}/v1/ogc/records/conformance",
+                "type": "application/json",
+            },
+            {
+                "rel": "collections",
+                "href": f"{base}/v1/ogc/records/collections",
+                "type": "application/json",
+            },
+        ]
+
+        return Response(
+            {
+                "title": "Landing page OGC Records API",
+                "links": links_list,
+            }
+        )
 
 
 class OGCRecordsCollectionView(APIView):
