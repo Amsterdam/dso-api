@@ -11,7 +11,7 @@ services:
   schemas:
     image: nginx
     ports:
-      - "8080:80"
+      - "8052:80"
     volumes:
       - "./schemas/data/datasets:/usr/share/nginx/html/datasets"
       - "./schemas/data/publishers:/usr/share/nginx/html/publishers"
