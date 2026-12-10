@@ -161,7 +161,7 @@ class DatasetMVTView(CheckModelPermissionsMixin, StreamingMVTView):
 
         # We always include the identifier fields
         identifiers = schema.identifier_fields
-        tile_fields = tuple(id.name for id in identifiers)
+        tile_fields = tuple(id.db_name for id in identifiers)
         for field in schema.get_fields(include_subfields=True):
             if (
                 not user_scopes.has_field_access(field)
