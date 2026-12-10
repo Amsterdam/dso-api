@@ -213,7 +213,7 @@ else:
     DATABASES = {
         "default": env.db_url(
             "DATABASE_URL",
-            default="postgres://dataservices:insecure@localhost:5415/dataservices",
+            default="postgres://dataservices:insecure@localhost:5450/dataservices",
             engine="django.contrib.gis.db.backends.postgis",
         ),
     }
@@ -542,7 +542,7 @@ SHELL_PLUS_POST_IMPORTS = (
 )
 APIKEY_MANDATORY = env.bool("APIKEY_MANDATORY", False)
 APIKEY_ALLOW_EMPTY = env.bool("APIKEY_ALLOW_EMPTY", True)
-APIKEY_ENDPOINT = env.str("APIKEY_ENDPOINT", "http://localhost:8001/signingkeys/")
+APIKEY_ENDPOINT = env.str("APIKEY_ENDPOINT", "http://localhost:8010/signingkeys/")
 APIKEY_LOCALKEYS = env.json("APIKEY_LOCALKEYS", None)
 APIKEY_LOGGER = "opencensus"
 

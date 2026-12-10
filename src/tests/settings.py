@@ -14,7 +14,7 @@ TEST_NOINHERIT_ROLE = "user_application"
 DATABASES = {
     "default": env.db_url(
         "DATABASE_URL",
-        default="postgres://dataservices:insecure@localhost:5416/dataservices",
+        default="postgres://dataservices:insecure@localhost:5450/dataservices",
         engine="django.contrib.gis.db.backends.postgis",
     ),
 }
