@@ -69,7 +69,7 @@ class OGCRecordsIndexView(APIView):
                 "type": "application/json",
             },
             {
-                "rel": "collections",
+                "rel": "data",
                 "href": f"{base}/v1/ogc/records/collections",
                 "type": "application/json",
             },
