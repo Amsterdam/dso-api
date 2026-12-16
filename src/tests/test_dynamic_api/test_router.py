@@ -7,7 +7,7 @@ from schematools.contrib.django.models import Dataset
 def test_empty_router_can_add_routes(router, gebieden_schema):
     router.initialize()
     router_urls = [p.name for p in router.urls]
-    assert router_urls == ["api-root", "ogc-records-list"]
+    assert router_urls == ["api-root"]
 
     Dataset.create_for_schema(schema=gebieden_schema)
     router.reload()
@@ -22,7 +22,7 @@ def test_empty_router_can_add_routes(router, gebieden_schema):
 @pytest.mark.django_db
 def test_reload_add(router, bommen_dataset):
     router_urls = [p.name for p in router.urls]
-    assert router_urls == ["api-root", "ogc-records-list"]
+    assert router_urls == ["api-root"]
 
     # Prove that the router URLs are extended on adding a model
     router.reload()
