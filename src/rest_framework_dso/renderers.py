@@ -14,6 +14,7 @@ from django.urls import reverse
 from django.utils.timezone import get_current_timezone
 from rest_framework import renderers
 from rest_framework.relations import HyperlinkedRelatedField
+from rest_framework.renderers import TemplateHTMLRenderer
 from rest_framework.serializers import ListSerializer, Serializer, SerializerMethodField
 from rest_framework.utils.breadcrumbs import get_breadcrumbs as drf_get_breadcrumbs
 from rest_framework.utils.serializer_helpers import ReturnDict, ReturnList
@@ -629,3 +630,15 @@ def _chunked_output(stream, chunk_size=DEFAULT_CHUNK_SIZE, write_exception=None)
         if write_exception is not None:
             yield write_exception(e)
         raise
+
+
+class OGCRecordsHTMLRenderer(TemplateHTMLRenderer):
+    def get_template_context(self, data, renderer_context):
+        context = super().get_template_context(data, renderer_context)
+
+        request = renderer_context["request"]
+        base = request.build_absolute_uri("/").rstrip("/")
+
+        context["collection_url"] = f"{base}/v1/ogc/records/collections"
+
+        return context
