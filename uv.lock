@@ -826,7 +826,7 @@ wheels = [
 
 [[package]]
 name = "django-gisserver"
-version = "2.7.1"
+version = "2.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "defusedxml" },
@@ -835,9 +835,9 @@ dependencies = [
     { name = "orjson" },
     { name = "pyproj" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4b/2c/fa98e6ff9349629396ec9b1366deb052bf2e568854bb7134fe2fc94d9a65/django_gisserver-2.7.1.tar.gz", hash = "sha256:b091f789b6f872a709fdee621b7a589a7cb54101659483333e7946ef4744c0d1", size = 175820, upload-time = "2026-12-09T14:46:59.088Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/2e/258f87f9c6af9c5dbb8e8523d9e67a1f3dd3f7c0131dbb2dc034474f361b/django_gisserver-2.7.2.tar.gz", hash = "sha256:aee80ed0d920b12c888f3def4a34e2e707f3e93064ee55c7f71eb5f8078cfcdb", size = 175888, upload-time = "2026-12-16T10:46:34.605Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/ff/d1a770beb6c8b2623d028f49979d00866b055c64858d518e5409f8cf1677/django_gisserver-2.7.1-py3-none-any.whl", hash = "sha256:0f2b56ffc0bce6804dbdfb36a4b7209509d210a7befdbba06b9f337e1d95b4de", size = 204635, upload-time = "2026-12-09T14:46:57.592Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/dd/33fc1b10b3d69ce6fdec334d2fe8e3236d40ca0d82b48df2f834c1ddda5c/django_gisserver-2.7.2-py3-none-any.whl", hash = "sha256:933041133ac5f4a78597ee8dd4cca22fb722360c5fa5462b791929e7db77bf7b", size = 204719, upload-time = "2026-12-16T10:46:33.288Z" },
 ]
 
 [[package]]
@@ -1013,8 +1013,8 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "azure-identity", specifier = "==1.27.1" },
     { name = "amsterdam-schema-tools", extras = ["django"], specifier = "==9.14.10" },
+    { name = "azure-identity", specifier = "==1.27.1" },
     { name = "azure-monitor-opentelemetry", specifier = "==1.8.12" },
     { name = "bandit", specifier = "==1.9.4" },
     { name = "beautifulsoup4", specifier = "==4.15.0" },
@@ -1026,7 +1026,7 @@ requires-dist = [
     { name = "django-cors-headers", specifier = "==4.9.0" },
     { name = "django-coverage-plugin", specifier = "==3.2.2" },
     { name = "django-environ", specifier = "==0.14.0" },
-    { name = "django-gisserver", specifier = "==2.7.1" },
+    { name = "django-gisserver", specifier = "==2.7.2" },
     { name = "django-healthchecks", specifier = "==1.6.0" },
     { name = "django-vectortiles", specifier = "==1.0.2" },
     { name = "djangorestframework", specifier = "==3.18.3" },
