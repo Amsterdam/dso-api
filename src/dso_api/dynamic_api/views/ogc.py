@@ -2,11 +2,12 @@ import logging
 
 from django.utils.functional import cached_property
 from django.views.generic import TemplateView
-from rest_framework.renderers import JSONRenderer, TemplateHTMLRenderer
+from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from dso_api.dynamic_api.datasets import get_active_datasets
+from rest_framework_dso.renderers import OGCRecordsHTMLRenderer
 
 logger = logging.getLogger(__name__)
 
@@ -45,41 +46,34 @@ class OGCConformanceView(APIView):
 class OGCRecordsIndexView(APIView):
     """Overview of OGC Records endpoints."""
 
-    renderer_classes = [JSONRenderer, TemplateHTMLRenderer]
+    renderer_classes = [JSONRenderer, OGCRecordsHTMLRenderer]
 
     template_name = "dso_api/dynamic_api/ogc_records.html"
     name = "OGC records"
     api_type = "OGC"
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        base = self.request.build_absolute_uri("/").rstrip("/")
-        context["collection_url"] = f"{base}/v1/ogc/records/collections"
-
-        return context
-
     def get(self, request, *args, **kwargs):
         base = self.request.build_absolute_uri("/").rstrip("/")
 
-        links_list = [
-            {
-                "rel": "conformance",
-                "href": f"{base}/v1/ogc/records/conformance",
-                "type": "application/json",
-            },
-            {
-                "rel": "collections",
-                "href": f"{base}/v1/ogc/records/collections",
-                "type": "application/json",
-            },
-        ]
+        context = {
+            "title": "Landing page OGC Records API",
+            "links": [
+                {
+                    "rel": "conformance",
+                    "href": f"{base}/v1/ogc/records/conformance",
+                    "type": "application/json",
+                },
+                {
+                    "rel": "data",
+                    "href": f"{base}/v1/ogc/records/collections",
+                    "type": "application/json",
+                },
+            ],
+        }
 
         return Response(
-            {
-                "title": "Landing page OGC Records API",
-                "links": links_list,
-            }
+            context,
+            template_name=self.template_name,
         )
 
 
@@ -109,6 +103,7 @@ class OGCRecordsCollectionView(APIView):
                     "id": str(dataset.schema.id),
                     "title": dataset.schema.title or dataset.name,
                     "description": dataset.schema.description or "",
+                    "itemType": "record",
                     "links": [
                         {
                             "rel": "self",
@@ -119,7 +114,18 @@ class OGCRecordsCollectionView(APIView):
                 }
             )
 
-        return Response({"collections": collections})
+        return Response(
+            {
+                "collections": collections,
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "application/json",
+                        "href": "http://localhost:8090/v1/ogc/records/collections",
+                    }
+                ],
+            }
+        )
 
 
 class OGCRecordsCollectionDetailView(APIView):
