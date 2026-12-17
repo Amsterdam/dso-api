@@ -149,7 +149,7 @@ class BrowsableAPIRenderer(RendererMixin, renderers.BrowsableAPIRenderer):
                         kwargs={"dataset_name": dataset_id, "dataset_version": dataset_version},
                     )
             except NoReverseMatch:
-                raise Http404
+                raise Http404 from None
         # Fix response content-type when it's filled in by the exception_handler
         response = renderer_context["response"]
         if response.content_type:

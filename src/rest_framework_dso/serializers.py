@@ -794,10 +794,10 @@ class DSOQueryParamSerializer(serializers.Serializer):
         for field, subfields in fields.items():
             try:
                 field_schema = self.table_schema.get_field_by_id(field)
-            except DatasetFieldNotFound:
+            except DatasetFieldNotFound as e:
                 raise serializers.ValidationError(
                     f"Field {field} from _fields is not a valid field for this dataset."
-                )
+                ) from e
             if subfields and field_schema.is_relation and field_schema.related_table.is_temporal:
                 related_table = field_schema.related_table
                 needed_fields = [
