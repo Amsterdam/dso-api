@@ -73,6 +73,15 @@ def test_router_excludes_disabled_api(settings, router, bommen_dataset, gebieden
 
 
 @pytest.mark.django_db
+def test_router_excludes_disabled_api_version(router, fietspaaltjes_dataset_disable_api):
+    router.reload()
+
+    url_patterns = [str(pattern.pattern) for pattern in router.urls]
+    assert any("/fietspaaltjes/v1" in pattern for pattern in url_patterns)
+    assert not any("/fietspaaltjes/v2" in pattern for pattern in url_patterns)
+
+
+@pytest.mark.django_db
 def test_only_selected_datasets_loaded(
     settings, router, bommen_dataset, gebieden_dataset, meldingen_dataset
 ):

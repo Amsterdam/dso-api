@@ -227,7 +227,6 @@ class DynamicRouter(NestedDefaultRouter):
         # invalidate the urls cache
         if hasattr(self, "_urls"):
             del self._urls
-
         return generated_models
 
     def _has_model_errors(self) -> bool:
@@ -318,6 +317,13 @@ class DynamicRouter(NestedDefaultRouter):
                 continue
 
             for version, models_by_name in versioned_models_by_name.items():
+                if version != "default":
+                    version_schema = db_datasets[app_label].schema.get_version(version)
+                    if not version_schema.enable_api:
+                        logger.debug(
+                            "Skipping API creation for dataset: %s version: %s", app_label, version
+                        )
+                        continue
                 for model in models_by_name.values():
                     _validate_model(model)
                     if model.has_parent_table():
@@ -333,8 +339,7 @@ class DynamicRouter(NestedDefaultRouter):
                         url_prefix = self._make_url(model.get_dataset_path(), table_id)
                         basename = f"{dataset_id}-{table_id}"
                         registry_item = tmp_router.register(url_prefix, viewset, basename=basename)
-                    else:
-                        # Determine the URL prefix for the versioned model
+                    else:  # Determine the URL prefix for the versioned model
                         url_prefix = self._make_url(model.get_dataset_path(), table_id, version)
                         basename = f"{dataset_id}-{version}-{table_id}"
                         registry_item = tmp_router.register(url_prefix, viewset, basename=basename)
@@ -399,7 +404,10 @@ class DynamicRouter(NestedDefaultRouter):
                 kwargs={"dataset_name": dataset_id, "dataset_version": DEFAULT},
             )
 
-            for vmajor in dataset.schema.versions:
+            for vmajor, vschema in dataset.schema.versions.items():
+                # Skip versions with API disabled
+                if not vschema.enable_api:
+                    continue
                 yield path(
                     f"/docs/datasets/{dataset.path}@{vmajor}.html",
                     DatasetDocView.as_view(),
@@ -532,7 +540,10 @@ class DynamicRouter(NestedDefaultRouter):
                     kwargs={"dataset_name": dataset_id, "dataset_version": DEFAULT},
                 )
             )
-            for vmajor in dataset.schema.versions:
+            for vmajor, vschema in dataset.schema.versions.items():
+                # Skip versions with API disabled
+                if not vschema.enable_api:
+                    continue
                 results.append(
                     path(
                         f"/mvt/{dataset.path}/{vmajor}",
@@ -593,7 +604,10 @@ class DynamicRouter(NestedDefaultRouter):
                     },
                 )
             )
-            for version, _ in dataset.schema.versions.items():
+            for version, vschema in dataset.schema.versions.items():
+                # Skip versions with API disabled
+                if not vschema.enable_api:
+                    continue
                 results.append(
                     path(
                         f"/ogc/records/collections/{dataset.path}/items/{dataset_id}_{version}",
@@ -636,7 +650,10 @@ class DynamicRouter(NestedDefaultRouter):
                     },
                 )
             )
-            for vmajor in dataset.schema.versions:
+            for vmajor, vschema in dataset.schema.versions.items():
+                # Skip versions with API disabled
+                if not vschema.enable_api:
+                    continue
                 results.append(
                     path(
                         f"/wfs/{dataset.path}/{vmajor}",

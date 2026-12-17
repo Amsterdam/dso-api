@@ -271,6 +271,8 @@ class QueryFilterEngine:
                 # According to the docs, we should support that, but Django doesn't grok it.
                 # For now, an informative 400 is better than a 500.
                 raise ValidationError(e) from e
+            except ValueError as e:
+                raise ValidationError(e) from e
 
             if compiled_filter.is_many:
                 queryset = queryset.distinct()
@@ -457,6 +459,9 @@ class QueryFilterEngine:
             else:
                 return parser(filter_input.raw_value)
         except KeyError as e:
+            raise ValidationError(
+                f"Field {field_schema.name} of type '{field_schema.type}' can not be filtered."
+            ) from e
             raise NotImplementedError(
                 f"No parser defined for field {field_schema}"
                 f" (type='{field_schema.type}', format='{field_schema.format}')"
