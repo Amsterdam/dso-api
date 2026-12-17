@@ -639,10 +639,18 @@ class TestExceptionHandler:
         data = read_response_json(response)
 
         assert data == {
-            "type": "urn:apiexception:parse_error",
-            "title": "Malformed request.",
-            "detail": "Field unknownField from _fields is not a valid field for this dataset.",
+            "type": "urn:apiexception:invalid",
+            "title": "Invalid input.",
             "status": 400,
+            "instance": "http://testserver/v1/movies?_expand=true&_fields=unknownField",
+            "invalid-params": [
+                {
+                    "type": "urn:apiexception:invalid:fields",
+                    "name": "fields",
+                    "reason": "The following field name is invalid: 'unknownField'.",
+                }
+            ],
+            "x-validation-errors": ["The following field name is invalid: 'unknownField'."],
         }
 
     @staticmethod
