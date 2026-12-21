@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13-python3.14-trixie-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.14-python3.14-trixie-slim AS builder
 LABEL org.opencontainers.image.authors="datapunt@amsterdam.nl"
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -17,7 +17,7 @@ COPY src/ ./src/
 RUN uv sync --locked $UV_SYNC_ARGS
 
 # Start runtime image
-FROM ghcr.io/astral-sh/uv:0.13-python3.14-trixie-slim AS runtime
+FROM ghcr.io/astral-sh/uv:0.14-python3.14-trixie-slim AS runtime
 RUN useradd -U -r --create-home dsoapi
 RUN apt update && apt install --no-install-recommends -y \
     curl \
