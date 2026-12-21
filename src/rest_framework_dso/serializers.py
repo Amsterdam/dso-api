@@ -34,6 +34,7 @@ from rest_framework.fields import URLField, empty, get_attribute
 from rest_framework.serializers import BaseSerializer
 from rest_framework.utils.serializer_helpers import ReturnDict, ReturnList
 from rest_framework_gis.fields import GeometryField
+from schematools.exceptions import DatasetFieldNotFound
 
 from rest_framework_dso import fields
 from rest_framework_dso.crs import CRS
@@ -791,7 +792,12 @@ class DSOQueryParamSerializer(serializers.Serializer):
 
     def validate_expand(self, fields):
         for field, subfields in fields.items():
-            field_schema = self.table_schema.get_field_by_id(field)
+            try:
+                field_schema = self.table_schema.get_field_by_id(field)
+            except DatasetFieldNotFound as e:
+                raise serializers.ValidationError(
+                    f"Field {field} from _fields is not a valid field for this dataset."
+                ) from e
             if subfields and field_schema.is_relation and field_schema.related_table.is_temporal:
                 related_table = field_schema.related_table
                 needed_fields = [

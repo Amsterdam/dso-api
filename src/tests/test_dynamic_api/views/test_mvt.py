@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from types import SimpleNamespace
 
 import mapbox_vector_tile
 import pytest
@@ -7,8 +8,32 @@ from django.http.response import HttpResponse, HttpResponseBase, StreamingHttpRe
 from django.utils.timezone import get_current_timezone
 
 from dso_api.dynamic_api.filters.values import AMSTERDAM_BOUNDS, DAM_SQUARE
+from dso_api.dynamic_api.views.mvt import DatasetMVTView
 
 CONTENT_TYPE = "application/vnd.mapbox-vector-tile"
+
+
+def test_mvt_layer_uses_database_name_for_identifier():
+    identifier = SimpleNamespace(name="publicId", db_name="public_id")
+    schema = SimpleNamespace(
+        identifier_fields=[identifier],
+        get_fields=lambda include_subfields: (),
+        min_zoom=0,
+        max_zoom=20,
+        rla=None,
+    )
+    view = DatasetMVTView()
+    view.model = SimpleNamespace(
+        table_schema=lambda: schema,
+        objects=SimpleNamespace(all=lambda: object()),
+    )
+    view.request = SimpleNamespace(user_scopes=None)
+    view.zoom = 10
+    view._main_geo = SimpleNamespace(python_name="geometry")
+
+    layer = view._create_layer()
+
+    assert layer.tile_fields == ("public_id",)
 
 
 @pytest.mark.django_db
