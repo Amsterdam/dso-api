@@ -11,7 +11,7 @@ dependencies = [
     "django-environ==0.14.0",
     "django-cors-headers==4.9.0",
     "django-healthchecks==1.6.0",
-    "django-gisserver==2.7.2",
+    "django-gisserver==2.7.3",
     "django-vectortiles==1.0.2",
     "djangorestframework==3.18.3",
     "djangorestframework-csv==3.0.2",
