@@ -827,7 +827,7 @@ wheels = [
 
 [[package]]
 name = "django-gisserver"
-version = "2.7.2"
+version = "2.7.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "defusedxml" },
@@ -836,9 +836,9 @@ dependencies = [
     { name = "orjson" },
     { name = "pyproj" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/21/2e/258f87f9c6af9c5dbb8e8523d9e67a1f3dd3f7c0131dbb2dc034474f361b/django_gisserver-2.7.2.tar.gz", hash = "sha256:aee80ed0d920b12c888f3def4a34e2e707f3e93064ee55c7f71eb5f8078cfcdb", size = 175888, upload-time = "2026-12-16T10:46:34.605Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/10/1720592e1376facc56ba85e929f93d23f807c5672799718fdf574ebdad3b/django_gisserver-2.7.3.tar.gz", hash = "sha256:dc2522f863ac453b4249db6c49067e69eeca4069fab1bc81c329e6b1dfa08bae", size = 175931, upload-time = "2026-12-22T14:13:36.006Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c8/dd/33fc1b10b3d69ce6fdec334d2fe8e3236d40ca0d82b48df2f834c1ddda5c/django_gisserver-2.7.2-py3-none-any.whl", hash = "sha256:933041133ac5f4a78597ee8dd4cca22fb722360c5fa5462b791929e7db77bf7b", size = 204719, upload-time = "2026-12-16T10:46:33.288Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/99/f5c7b3ff8381f06b0787f0270f881f60dc07f11b3f8e3fbbd0929f48b035/django_gisserver-2.7.3-py3-none-any.whl", hash = "sha256:48b0752c97a829a90ab384d04faf562e363fa8749117c791739b5cbe945aafdc", size = 204719, upload-time = "2026-12-22T14:13:34.544Z" },
 ]
 
 [[package]]
@@ -1027,7 +1027,7 @@ requires-dist = [
     { name = "django-cors-headers", specifier = "==4.9.0" },
     { name = "django-coverage-plugin", specifier = "==3.2.2" },
     { name = "django-environ", specifier = "==0.14.0" },
-    { name = "django-gisserver", specifier = "==2.7.2" },
+    { name = "django-gisserver", specifier = "==2.7.3" },
     { name = "django-healthchecks", specifier = "==1.6.0" },
     { name = "django-vectortiles", specifier = "==1.0.2" },
     { name = "djangorestframework", specifier = "==3.18.3" },
