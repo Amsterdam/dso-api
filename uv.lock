@@ -1011,6 +1011,9 @@ docs = [
     { name = "sphinx-rtd-theme" },
     { name = "sphinxcontrib-django" },
 ]
+orjson-watch = [
+    { name = "orjson" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1088,6 +1091,7 @@ docs = [
     { name = "sphinx-rtd-theme", specifier = ">=3.0.1" },
     { name = "sphinxcontrib-django", specifier = "==2.5" },
 ]
+orjson-watch = [{ name = "orjson", specifier = "==3.13.0" }]
 
 [[package]]
 name = "factory-boy"
