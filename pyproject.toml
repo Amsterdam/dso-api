@@ -65,6 +65,7 @@ dependencies = [
     "pytest-django==4.14.0",
     "pytest-cov==7.1.0",
     "python-owasp-zap-v2.4==0.1.0",
+    "mercantile>=1.2.1",
 ]
 
 [project.urls]
