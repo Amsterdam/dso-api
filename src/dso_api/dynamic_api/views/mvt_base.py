@@ -121,9 +121,9 @@ class StreamingMVTView(BaseVectorTileView, View):
         content, status = self.get_content_status(int(z), int(x), int(y))
         if status == 200:
             return StreamingHttpResponse(
-                streaming_content=content, content_type=self.content_type, status=status
+                streaming_content=content, content_type=self.get_content_type(), status=status
             )
-        return HttpResponse(content=content, content_type=self.content_type, status=status)
+        return HttpResponse(content=content, content_type=self.get_content_type(), status=status)
 
     def get_layer_tiles(self, z, x, y) -> Generator[memoryview]:
         layers: list[StreamingVectorLayer] = self.get_layers()
