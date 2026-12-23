@@ -22,7 +22,7 @@ services:
     build:
       context: .
       args:
-        UV_SYNC_ARGS: "--all-groups"
+        UV_SYNC_ARGS: "--all-groups --no-group orjson"
     ports:
       - "8050:8000"
     links:
