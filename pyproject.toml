@@ -37,7 +37,7 @@ dependencies = [
     "opentelemetry-instrumentation-psycopg==0.66b2",
     "meteorjson[orjson] == 3.13.0",
     "psycopg==3.3.10",
-    "pygments==2.21.0",
+    "pygments==2.21.1",
     "pyproj==3.8.0",
     "python-json-logger==4.2.0",
     "python-string-utils==1.0.0",
@@ -72,15 +72,15 @@ Homepage = "https://api.data.amsterdam.nl/v1"
 
 [dependency-groups]
 dev = [
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "pytest-sugar==1.1.1",
     "termcolor==3.4.0",
     "pre-commit==4.7.0",
     "django-debug-toolbar==9.0.0",
     "django-extensions==4.1",
     "tomli==2.5.0",
-    "debugpy==1.8.22",
-    "ty==1.4.0",
+    "debugpy==1.8.23",
+    "ty==1.5.0",
 ]
 docs = [
     "Sphinx>=8.1.3",
