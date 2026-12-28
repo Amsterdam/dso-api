@@ -7,9 +7,84 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from dso_api.dynamic_api.datasets import get_active_datasets
-from rest_framework_dso.renderers import OGCRecordsHTMLRenderer
+from rest_framework_dso.renderers import (
+    GeoJSONRenderer,
+    OGCCatalogRenderer,
+    OGCRecordsHTMLRenderer,
+    OpenAPIRenderer,
+)
 
 logger = logging.getLogger(__name__)
+
+STRING = {"type": "string"}
+LINKS = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "required": ["href", "rel"],
+        "properties": {
+            "href": {"type": "string", "format": "uri-reference"},
+            "rel": STRING,
+            "type": STRING,
+            "title": STRING,
+        },
+    },
+}
+RECORD = {
+    "type": "object",
+    "required": ["id", "type", "geometry", "properties"],
+    "properties": {
+        "id": STRING,
+        "type": {"type": "string", "enum": ["Feature"]},
+        "geometry": {"type": "object", "nullable": True},
+        "properties": {
+            "type": "object",
+            "nullable": True,
+            "properties": {"type": STRING, "title": STRING},
+        },
+        "links": LINKS,
+    },
+}
+RECORDS = {
+    "type": "object",
+    "required": ["type", "features"],
+    "properties": {
+        "type": {"type": "string", "enum": ["FeatureCollection"]},
+        "features": {"type": "array", "items": {"$ref": "#/components/schemas/record"}},
+        "links": LINKS,
+    },
+}
+CATALOG = {
+    "type": "object",
+    "required": ["id", "type", "links"],
+    "properties": {
+        "id": STRING,
+        "type": {"type": "string", "enum": ["Collection"]},
+        "itemType": {"type": "string", "enum": ["record"]},
+        "title": STRING,
+        "description": STRING,
+        "links": LINKS,
+    },
+}
+
+
+def path_param(name, values=None):
+    schema = {"type": "string"}
+    if values:
+        schema["enum"] = values
+    return {"name": name, "in": "path", "required": True, "schema": schema}
+
+
+def get_operation(media_type, schema_name, parameters):
+    schema = {"$ref": f"#/components/schemas/{schema_name}"}
+    return {
+        "get": {
+            "parameters": parameters,
+            "responses": {
+                "200": {"description": "OK", "content": {media_type: {"schema": schema}}}
+            },
+        }
+    }
 
 
 class OGCIndexView(TemplateView):
@@ -27,6 +102,47 @@ class OGCIndexView(TemplateView):
         context["conformance_url"] = f"{base}/v1/ogc/records/conformance"
 
         return context
+
+
+class OGCRecordsAPIView(APIView):
+    """API Definition for the landing page"""
+
+    # Content-Type: application/vnd.oai.openapi+json;version=3.0
+    renderer_classes = [OpenAPIRenderer, JSONRenderer]
+
+    @cached_property
+    def get_datasets(self):
+        return [
+            ds
+            for ds in get_active_datasets().db_enabled().order_by("name")
+            if ds.has_geometry_fields
+        ]
+
+    def get(self, request, *args, **kwargs):
+        base = self.request.build_absolute_uri("/").rstrip("/")
+        ids = sorted({dataset.path for dataset in self.get_datasets})
+        collection_id = path_param("collectionId", ids)
+        return Response(
+            {
+                "openapi": "3.0.3",
+                "info": {"title": "Records API", "version": "1.0.0"},
+                "servers": [{"url": f"{base}/v1/ogc/records"}],
+                "paths": {
+                    "/collections/{collectionId}": get_operation(
+                        "application/ogc-catalog+json", "catalog", [collection_id]
+                    ),
+                    "/collections/{collectionId}/items": get_operation(
+                        "application/geo+json", "records", [collection_id]
+                    ),
+                    "/collections/{collectionId}/items/{recordId}": get_operation(
+                        "application/geo+json", "record", [collection_id, path_param("recordId")]
+                    ),
+                },
+                "components": {
+                    "schemas": {"catalog": CATALOG, "records": RECORDS, "record": RECORD}
+                },
+            }
+        )
 
 
 class OGCConformanceView(APIView):
@@ -58,6 +174,11 @@ class OGCRecordsIndexView(APIView):
         context = {
             "title": "Landing page OGC Records API",
             "links": [
+                {
+                    "rel": "service-desc",
+                    "href": f"{base}/v1/ogc/records/api",
+                    "type": "application/vnd.oai.openapi+json;version=3.0",
+                },
                 {
                     "rel": "conformance",
                     "href": f"{base}/v1/ogc/records/conformance",
@@ -121,7 +242,7 @@ class OGCRecordsCollectionView(APIView):
                     {
                         "rel": "self",
                         "type": "application/json",
-                        "href": "http://localhost:8090/v1/ogc/records/collections",
+                        "href": "http://localhost:8050/v1/ogc/records/collections",
                     }
                 ],
             }
@@ -131,7 +252,7 @@ class OGCRecordsCollectionView(APIView):
 class OGCRecordsCollectionDetailView(APIView):
     """A JSON page for a single OGC record collection (dataset)."""
 
-    renderer_classes = [JSONRenderer]
+    renderer_classes = [OGCCatalogRenderer, JSONRenderer]
     name = "Records"
 
     @cached_property
@@ -148,63 +269,68 @@ class OGCRecordsCollectionDetailView(APIView):
         dataset_path = self.kwargs.get("dataset_path")
         dataset_name = self.kwargs.get("dataset_name")
         collection_url = f"{base}/v1/ogc/records/collections/{dataset_path}"
-        records = []
 
         ds = next(
             (dataset for dataset in datasets if str(dataset.schema.id) == str(dataset_name)),
             None,
         )
 
-        for version, _ in ds.schema.versions.items():
-            records.extend(
-                self.build_record_collection(
-                    ds=ds,
-                    version=version,
-                    base=base,
-                    collection_url=collection_url,
-                )
-            )
+        metadata = self.build_record_collection(
+            ds=ds,
+            base=base,
+            collection_url=collection_url,
+        )
 
-        return Response({"records": records})
+        return Response(metadata)
 
-    def build_record_collection(self, ds, version, base, collection_url):
+    def build_record_collection(self, ds, base, collection_url):
         """Handle missing attributes and ensure each OGC field has the expected datatype."""
         metadata = {
-            "id": f"{ds.schema.id}_{version}",
-            "conformsTo": [],
+            "id": f"{ds.schema.id}",
+            "conformsTo": ["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/json"],
             "type": "Collection",
-            "itemType": "catalog",
+            "itemType": "record",
             "title": ds.schema.title or getattr(ds.schema, "name", None),
             "description": ds.schema.description or "",
             "language": {"code": "nl", "name": "Dutch (Netherlands)"},
-            "rights": list(ds.schema.auth),
-            "recordsArrayName": "records",
+            "rights": ", ".join(ds.schema.auth),
             "links": [
                 {
                     "rel": "self",
-                    "type": "application/json",
+                    "type": "application/ogc-catalog+json",
                     "href": collection_url,
+                },
+                {
+                    "rel": "items",
+                    "type": "application/geo+json",
+                    "href": f"{collection_url}/items",
                 },
             ],
         }
 
-        for version, _ in ds.schema.versions.items():
-            metadata["links"].append(
-                {
-                    "rel": f"{version}",
-                    "type": "application/json",
-                    "href": f"{base}/v1/ogc/records/collections/{ds.path}/items"
-                    f"/{ds.schema.id}_{version}",
-                }
-            )
+        # for version, _ in ds.schema.versions.items():
+        #     metadata["links"].append(
+        #         {
+        #             "rel": f"{version}",
+        #             "type": "application/json",
+        #             "href": f"{base}/v1/ogc/records/collections/{ds.path}/items"
+        #         }
+        #     )
 
         if ds.schema.get("dateCreated"):
             metadata["created"] = ds.schema.get("dateCreated")
 
-        if getattr(ds.schema, "contactPoint", None) is not None:
-            metadata["contacts"] = list(ds.schema.contactPoint)
-        else:
-            metadata["contacts"] = [{"name": "Datapunt", "email": "datapunt@amsterdam.nl"}]
+        contacts = getattr(ds.schema, "contactPoint", None) or [
+            {"name": "Datapunt", "email": "datapunt@amsterdam.nl"}
+        ]
+
+        metadata["contacts"] = [
+            {
+                "name": c.get("name", "Datapunt"),
+                "emails": [{"value": c["email"]}] if c.get("email") else [],
+            }
+            for c in contacts
+        ]
 
         if ds.schema.get("crs"):
             metadata["crs"] = [ds.schema.get("crs")]
@@ -218,13 +344,13 @@ class OGCRecordsCollectionDetailView(APIView):
         if ds.schema.get("license"):
             metadata["license"] = ds.schema.license
 
-        return [metadata]
+        return metadata
 
 
 class OGCRecordsCollectionItemsView(APIView):
     """Shows a JSON page with an overview of record collection items."""
 
-    renderer_classes = [JSONRenderer]
+    renderer_classes = [GeoJSONRenderer, JSONRenderer]
     name = "Collection Items"
 
     @cached_property
@@ -251,13 +377,23 @@ class OGCRecordsCollectionItemsView(APIView):
             items.append(
                 {
                     "id": f"{ds.schema.id}_{version}",
-                    "title": ds.schema.title or ds.name,
-                    "description": ds.schema.description or "",
+                    "type": "Feature",
+                    "geometry": "",
+                    "properties": {
+                        "type": "dataset",
+                        "title": ds.schema.title or ds.name,
+                        "description": ds.schema.description or "",
+                    },
                     "links": [
                         {
                             "rel": "self",
-                            "type": "application/json",
+                            "type": "application/geo+json",
                             "href": (f"{base}/v1/ogc/records/collections/{ds.path}/items"),
+                        },
+                        {
+                            "rel": "collection",
+                            "type": "application/ogc-catalog+json",
+                            "href": (f"{base}/v1/ogc/records/collections/{ds.path}"),
                         },
                         {
                             "rel": f"{version}",
@@ -269,7 +405,7 @@ class OGCRecordsCollectionItemsView(APIView):
                 }
             )
 
-        return Response({"items": items})
+        return Response(items)
 
 
 class OGCRecordDetailView(APIView):
@@ -296,7 +432,7 @@ class OGCRecordDetailView(APIView):
             f"{base}/v1/ogc/records/collections/{dataset_path}/items"
             f"/{dataset_name}_{dataset_version}"
         )
-
+        collection_url = f"{base}/v1/ogc/records/collections/{dataset_path}"
         wfs_url = (
             f"{base}/v1/wfs/{dataset_name}/{dataset_version}?service=WFS&request=GetCapabilities"
         )
@@ -306,36 +442,60 @@ class OGCRecordDetailView(APIView):
             None,
         )
 
-        record = self.build_record(
-            ds=ds,
-            version=dataset_version,
-            record_url=record_url,
-            wfs_url=wfs_url,
+        return Response(
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    self.build_record(
+                        ds=ds,
+                        version=dataset_version,
+                        record_url=record_url,
+                        collection_url=collection_url,
+                        wfs_url=wfs_url,
+                    )
+                ],
+                "links": [
+                    {"rel": "self", "type": "application/geo+json", "href": record_url},
+                ],
+            }
         )
 
-        return Response({"record": record})
-
-    def build_record(self, ds, version, record_url, wfs_url):
+    def build_record(self, ds, version, record_url, collection_url, wfs_url):
         """Handle missing attributes and ensure each OGC field has the expected datatype."""
-        metadata = {
-            "id": f"{ds.schema.id}_{version}",
-            "conformsTo": [],
+        properties = {
+            "type": "dataset",
+            "title": f"{ds.schema.id}",
             "language": {"code": "nl", "name": "Dutch (Netherlands)"},
-            "links": [
-                {
-                    "rel": "self",
-                    "type": "application/json",
-                    "href": record_url,
-                },
-                {
-                    "rel": "WFS",
-                    "type": "application/json",
-                    "href": wfs_url,
-                },
-            ],
         }
 
         if ds.schema.get("dateCreated"):
-            metadata["created"] = ds.schema.get("dateCreated")
+            properties["created"] = ds.schema.get("dateCreated")
 
-        return metadata
+        return (
+            {
+                "id": f"{ds.schema.id}_{version}",
+                "type": "Feature",
+                "conformsTo": [
+                    "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"
+                ],
+                "geometry": "",
+                "properties": properties,
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "application/geo+json",
+                        "href": record_url,
+                    },
+                    {
+                        "rel": "collection",
+                        "type": "application/ogc-catalog+json",
+                        "href": collection_url,
+                    },
+                    {
+                        "rel": "WFS",
+                        "type": "application/xml",
+                        "href": wfs_url,
+                    },
+                ],
+            },
+        )

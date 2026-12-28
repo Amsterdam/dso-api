@@ -63,90 +63,34 @@ class TestOGCRecordsCollectionDetailView:
         response = api_client.get(ogc_url)
         assert response.status_code == 200, response.content
         assert response.data == {
-            "records": [
+            "id": "afvalwegingen",
+            "conformsTo": ["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/json"],
+            "type": "Collection",
+            "itemType": "record",
+            "title": "Afvalwegingen",
+            "description": "unit testing version of afvalwegingen",
+            "language": {
+                "code": "nl",
+                "name": "Dutch (Netherlands)",
+            },
+            "rights": "OPENBAAR",
+            "links": [
                 {
-                    "id": "afvalwegingen_v1",
-                    "conformsTo": [],
-                    "type": "Collection",
-                    "itemType": "catalog",
-                    "title": "Afvalwegingen",
-                    "description": "unit testing version of afvalwegingen",
-                    "language": {
-                        "code": "nl",
-                        "name": "Dutch (Netherlands)",
-                    },
-                    "rights": ["OPENBAAR"],
-                    "recordsArrayName": "records",
-                    "links": [
-                        {
-                            "rel": "self",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
-                        },
-                        {
-                            "rel": "v1",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
-                        },
-                        {
-                            "rel": "v2",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v2",
-                        },
-                    ],
-                    "contacts": [
-                        {
-                            "name": "Datapunt",
-                            "email": "datapunt@amsterdam.nl",
-                        },
-                    ],
-                    "crs": [
-                        "EPSG:28992",
-                    ],
-                    "license": "CC0 1.0",
+                    "rel": "self",
+                    "type": "application/ogc-catalog+json",
+                    "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
                 },
                 {
-                    "id": "afvalwegingen_v2",
-                    "conformsTo": [],
-                    "type": "Collection",
-                    "itemType": "catalog",
-                    "title": "Afvalwegingen",
-                    "description": "unit testing version of afvalwegingen",
-                    "language": {
-                        "code": "nl",
-                        "name": "Dutch (Netherlands)",
-                    },
-                    "rights": ["OPENBAAR"],
-                    "recordsArrayName": "records",
-                    "links": [
-                        {
-                            "rel": "self",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
-                        },
-                        {
-                            "rel": "v1",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
-                        },
-                        {
-                            "rel": "v2",
-                            "type": "application/json",
-                            "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v2",
-                        },
-                    ],
-                    "contacts": [
-                        {
-                            "name": "Datapunt",
-                            "email": "datapunt@amsterdam.nl",
-                        },
-                    ],
-                    "crs": [
-                        "EPSG:28992",
-                    ],
-                    "license": "CC0 1.0",
+                    "rel": "items",
+                    "type": "application/geo+json",
+                    "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items",
                 },
             ],
+            "contacts": [{"name": "Datapunt", "emails": [{"value": "datapunt@amsterdam.nl"}]}],
+            "crs": [
+                "EPSG:28992",
+            ],
+            "license": "CC0 1.0",
         }
 
 
@@ -157,9 +101,7 @@ class TestOGCRecordsCollectionItemsView:
         response = api_client.get(ogc_url)
         json = response.json()
         assert response.status_code == 200, response.content
-        assert len(json["items"]) == 2
-        assert json["items"][0]["id"] == "afvalwegingen_v1"
-        assert json["items"][1]["id"] == "afvalwegingen_v2"
+        assert json["features"][0]["properties"]["id"] == "afvalwegingen_v1"
 
 
 @pytest.mark.django_db
@@ -169,21 +111,46 @@ class TestOGCRecordDetailView:
         response = api_client.get(ogc_url)
         assert response.status_code == 200, response.content
         assert response.data == {
-            "record": {
-                "id": "afvalwegingen_v1",
-                "conformsTo": [],
-                "language": {"code": "nl", "name": "Dutch (Netherlands)"},
-                "links": [
+            "type": "FeatureCollection",
+            "features": [
+                (
                     {
-                        "rel": "self",
-                        "type": "application/json",
-                        "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
+                        "id": "afvalwegingen_v1",
+                        "type": "Feature",
+                        "conformsTo": [
+                            "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"
+                        ],
+                        "geometry": "",
+                        "properties": {
+                            "type": "dataset",
+                            "title": "afvalwegingen",
+                            "language": {"code": "nl", "name": "Dutch (Netherlands)"},
+                        },
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "application/geo+json",
+                                "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
+                            },
+                            {
+                                "rel": "collection",
+                                "type": "application/ogc-catalog+json",
+                                "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
+                            },
+                            {
+                                "rel": "WFS",
+                                "type": "application/xml",
+                                "href": "http://testserver/v1/wfs/afvalwegingen/v1?service=WFS&request=GetCapabilities",
+                            },
+                        ],
                     },
-                    {
-                        "rel": "WFS",
-                        "type": "application/json",
-                        "href": "http://testserver/v1/wfs/afvalwegingen/v1?service=WFS&request=GetCapabilities",
-                    },
-                ],
-            },
+                )
+            ],
+            "links": [
+                {
+                    "rel": "self",
+                    "type": "application/geo+json",
+                    "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
+                }
+            ],
         }
