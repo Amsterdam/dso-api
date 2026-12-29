@@ -14,7 +14,7 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.timezone import get_current_timezone
 from rest_framework import renderers
 from rest_framework.relations import HyperlinkedRelatedField
-from rest_framework.renderers import TemplateHTMLRenderer
+from rest_framework.renderers import JSONRenderer, TemplateHTMLRenderer
 from rest_framework.serializers import ListSerializer, Serializer, SerializerMethodField
 from rest_framework.utils.breadcrumbs import get_breadcrumbs as drf_get_breadcrumbs
 from rest_framework.utils.serializer_helpers import ReturnDict, ReturnList
@@ -633,6 +633,19 @@ def _chunked_output(stream, chunk_size=DEFAULT_CHUNK_SIZE, write_exception=None)
         if write_exception is not None:
             yield write_exception(e)
         raise
+
+
+class OpenAPIRenderer(JSONRenderer):
+    """Renders an OpenAPI 3.0 definition for OGC Records API"""
+
+    media_type = "application/vnd.oai.openapi+json"
+    format = "openapi"
+    content_type = "application/vnd.oai.openapi+json;version=3.0"
+
+
+class OGCCatalogRenderer(JSONRenderer):
+    media_type = "application/ogc-catalog+json"
+    format = "ogc-catalog"
 
 
 class OGCRecordsHTMLRenderer(TemplateHTMLRenderer):

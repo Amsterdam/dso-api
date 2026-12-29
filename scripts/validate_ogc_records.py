@@ -11,20 +11,23 @@ BASE_URL = os.getenv(
     "http://localhost:8000/v1/ogc/records",
 ).rstrip("/")
 
+API_URL = f"{BASE_URL}/api"
 TIMEOUT = 15
 
 session = requests.Session()
-session.headers.update({"Accept": "application/json"})
+session.headers["Accept"] = (
+    "application/geo+json, application/ogc-catalog+json, application/json, */*;q=0.1"
+)
 
 
-def get_json(url):
+def get_json(url, media_type=None):
     """Fetch and return a JSON response."""
     response = session.get(url, timeout=TIMEOUT)
     response.raise_for_status()
 
-    if "json" not in response.headers.get("Content-Type", "").lower():
-        raise ValueError(f"Expected JSON response from {url}")
-
+    response_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    if media_type and response_type != media_type:
+        raise ValueError(f"Expected {media_type}, got {response_type}")
     return response.json()
 
 
@@ -46,6 +49,36 @@ def get_paths(document: dict, comparison, rel="self") -> str:
         ),
         None,
     )
+
+
+def get_version_links(document: dict):
+    """Return dataset version links"""
+
+    features = document.get("features", [])
+    version_links = []
+
+    if not isinstance(features, list):
+        return version_links
+
+    for feature in features:
+        if not isinstance(feature, dict):
+            continue
+
+        properties = feature.get("properties", {})
+        links = properties.get("links", [])
+
+        if not isinstance(links, list):
+            continue
+
+        for link in links:
+            if (
+                isinstance(link, dict)
+                and link.get("rel") not in ("self", "collection")
+                and isinstance(link.get("href"), str)
+            ):
+                version_links.append(link["href"])
+
+    return version_links
 
 
 def discover_collections():
@@ -71,7 +104,8 @@ def discover_collections():
         # Try to use paths to self
         self_path = get_paths(collection, operator.eq)
 
-        collection_paths.append(self_path)
+        if self_path:
+            collection_paths.append(self_path)
 
     if not collection_paths:
         raise ValueError("No collections discovered.")
@@ -84,19 +118,18 @@ def discover_collections():
 def discover_records(collection_path):
     """Discover individual record endpoints."""
     collection = get_json(collection_path)
-    records = collection.get("records")
     record_paths = []
-    if not isinstance(records, list):
+
+    if not isinstance(collection, dict):
         raise ValueError("Invalid records response.")
 
-    for record in records:
-        if not isinstance(record, dict):
-            continue
+    items_path = get_paths(collection, operator.ne)
+    items = get_json(items_path)
 
-        # Use record paths
-        record_path = get_paths(record, operator.ne)
-
-        record_paths.append(record_path)
+    version_paths = get_version_links(items)
+    if version_paths:
+        for version in version_paths:
+            record_paths.append(version)
 
     if not record_paths:
         raise ValueError(f"No record paths found for {collection_path}")
@@ -142,16 +175,23 @@ def main():
     print("=" * 60)
     print(f"API URL: {BASE_URL}")
 
+    # Validate OGC API definition
+    api_passed = validate_endpoint(API_URL, "API definition")
+
+    results = {
+        "API definition": {
+            "passed": int(api_passed),
+            "failed": int(not api_passed),
+        },
+        "collections": {"passed": 0, "failed": 0},
+        "records": {"passed": 0, "failed": 0},
+    }
+
     try:
         collections = discover_collections()
     except (requests.RequestException, ValueError) as exc:
         print(f"\n[FATAL] Could not discover collections: {exc}")
         return 1
-
-    results = {
-        "collections": {"passed": 0, "failed": 0},
-        "records": {"passed": 0, "failed": 0},
-    }
 
     for collection_url in collections:
         # Validate the collection itself.
