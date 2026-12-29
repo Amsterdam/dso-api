@@ -5,6 +5,10 @@ import sys
 import traceback
 
 import requests
+from jsonschema import ValidationError
+from openapi_schema_validator import OAS30Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT4
 
 BASE_URL = os.getenv(
     "OGC_BASE_URL",
@@ -22,7 +26,8 @@ session.headers["Accept"] = (
 
 def get_json(url, media_type=None):
     """Fetch and return a JSON response."""
-    response = session.get(url, timeout=TIMEOUT)
+    headers = {"Accept": media_type} if media_type else None
+    response = session.get(url, headers=headers, timeout=TIMEOUT)
     response.raise_for_status()
 
     response_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
@@ -64,8 +69,7 @@ def get_version_links(document: dict):
         if not isinstance(feature, dict):
             continue
 
-        properties = feature.get("properties", {})
-        links = properties.get("links", [])
+        links = feature.get("links", [])
 
         if not isinstance(links, list):
             continue
@@ -115,7 +119,7 @@ def discover_collections():
     return collection_paths
 
 
-def discover_records(collection_path):
+def discover_records(collection_path, validator):
     """Discover individual record endpoints."""
     collection = get_json(collection_path)
     record_paths = []
@@ -123,8 +127,11 @@ def discover_records(collection_path):
     if not isinstance(collection, dict):
         raise ValueError("Invalid records response.")
 
-    items_path = get_paths(collection, operator.ne)
-    items = get_json(items_path)
+    items_path = get_paths(collection, operator.eq, rel="items")
+    if not items_path:
+        raise ValueError(f"No items link found for {collection_path}")
+    items = get_json(items_path, "application/geo+json")
+    validator.validate(items)
 
     version_paths = get_version_links(items)
     if version_paths:
@@ -137,8 +144,10 @@ def discover_records(collection_path):
     return record_paths
 
 
-def validate_endpoint(url, endpoint_type):
-    """Run the OGC checker against an endpoint."""
+def validate_api_definition():
+    """Run the OGC checker against the OpenAPI document, not response payloads."""
+    url = API_URL
+    endpoint_type = "API definition"
     print(f"\n[CHECK] {endpoint_type}: {url}")
 
     result = subprocess.run(  # noqa: S603
@@ -151,6 +160,8 @@ def validate_endpoint(url, endpoint_type):
             "ogc-api-records",
             "--input",
             url,
+            "--fail-on",
+            "warn",
         ],
         text=True,
         shell=False,
@@ -169,6 +180,20 @@ def validate_endpoint(url, endpoint_type):
     return True
 
 
+def validate_response(url, endpoint_type, validator, media_type):
+    """Validate a live response against its published OpenAPI response schema."""
+    print(f"\n[CHECK] {endpoint_type}: {url}")
+    try:
+        document = get_json(url, media_type)
+        validator.validate(document)
+    except (requests.RequestException, ValueError, ValidationError) as exc:
+        print(f"[FAIL] {endpoint_type}: {url}: {exc}")
+        return False
+
+    print(f"[PASS] {endpoint_type}: {url}")
+    return True
+
+
 def main():
     print("=" * 60)
     print("OGC API RECORDS VALIDATION")
@@ -176,7 +201,26 @@ def main():
     print(f"API URL: {BASE_URL}")
 
     # Validate OGC API definition
-    api_passed = validate_endpoint(API_URL, "API definition")
+    api_passed = validate_api_definition()
+    if not api_passed:
+        print("\nOGC VALIDATION FAILED.")
+        return 1
+
+    try:
+        definition = get_json(API_URL)
+        resource = Resource.from_contents(definition, default_specification=DRAFT4)
+        registry = Registry().with_resource(API_URL, resource)
+        validators = {
+            name: OAS30Validator(
+                {"$ref": f"{API_URL}#/components/schemas/{name}"},
+                registry=registry,
+                format_checker=OAS30Validator.FORMAT_CHECKER,
+            )
+            for name in ("catalog", "record", "records")
+        }
+    except (requests.RequestException, ValueError) as exc:
+        print(f"\n[FATAL] Could not load API definition: {exc}")
+        return 1
 
     results = {
         "API definition": {
@@ -195,21 +239,25 @@ def main():
 
     for collection_url in collections:
         # Validate the collection itself.
-        passed = validate_endpoint(collection_url, "Collection")
+        passed = validate_response(
+            collection_url, "Collection", validators["catalog"], "application/ogc-catalog+json"
+        )
         results["collections"]["passed" if passed else "failed"] += 1
 
         # Discover records belonging to this collection.
         try:
-            records = discover_records(collection_url)
+            records = discover_records(collection_url, validators["records"])
             print(f"Discovered {len(records)} records in {collection_url}")
-        except (requests.RequestException, ValueError) as exc:
+        except (requests.RequestException, ValueError, ValidationError) as exc:
             traceback.print_exc()
             print(f"[FAIL] Could not discover records: {exc}")
             results["records"]["failed"] += 1
             continue
 
         for record_url in records:
-            passed = validate_endpoint(record_url, "Record")
+            passed = validate_response(
+                record_url, "Record", validators["record"], "application/geo+json"
+            )
             results["records"]["passed" if passed else "failed"] += 1
 
     total_passed = sum(item["passed"] for item in results.values())
