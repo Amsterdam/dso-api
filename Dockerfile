@@ -5,7 +5,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/opt/venv
 
-RUN apt update && apt install --no-install-recommends -y \
+RUN apt-get update && apt-get install --no-install-recommends -y \
     build-essential \
     libgeos-dev \
     libpq-dev
@@ -19,7 +19,7 @@ RUN uv sync --locked $UV_SYNC_ARGS
 # Start runtime image
 FROM ghcr.io/astral-sh/uv:0.14-python3.14-trixie-slim AS runtime
 RUN useradd -U -r --create-home dsoapi
-RUN apt update && apt install --no-install-recommends -y \
+RUN apt-get update && apt-get install --no-install-recommends -y \
     curl \
     libgdal36 \
     libgeos-c1t64 \

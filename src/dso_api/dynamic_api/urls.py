@@ -39,6 +39,7 @@ def get_patterns(router_urls):
         re_path(r"/wfs/?$", views.DatasetWFSIndexView.as_view(), name="wfs-index"),
         re_path(r"/ogc/?$", views.OGCIndexView.as_view(), name="ogc-index"),
         re_path(r"/ogc/records/?$", views.OGCRecordsIndexView.as_view(), name="ogc-records"),
+        re_path(r"/ogc/records/api/?$", views.OGCRecordsAPIView.as_view(), name="ogc-records-api"),
         re_path(
             r"/ogc/records/conformance/?$",
             views.OGCConformanceView.as_view(),

@@ -107,3 +107,18 @@ These instructions can also be found in the ``dev-docs/source/howto/install.rst`
 # End User Documentation
 
 See: <https://api.data.amsterdam.nl/v1/docs/> or the ``docs`` folder.
+
+## OGC Records validation
+
+The **OGC Records API Validation** workflow runs the pinned Geonovum checker
+against `/v1/ogc/records/api`, the OpenAPI definition. Checker warnings fail the
+workflow. Collection, item-list, and individual-record responses are checked
+separately against the response schemas published by that definition, including
+their content types. This does not constitute full OGC conformance certification.
+
+Run `python scripts/validate_ogc_records.py` in the workflow's prepared web
+container. Set `OGC_BASE_URL` to validate a different running instance.
+
+Individual record endpoints return a GeoJSON `Feature`; item-list endpoints
+return a `FeatureCollection` with record fields and links at feature level.
+Records without geometry use JSON `null`, not an empty string.

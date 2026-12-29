@@ -31,6 +31,7 @@ dependencies = [
     "more-ds==0.0.6",
     "more-itertools==11.2.1",
     "numpy==2.5.5",
+    "openapi-schema-validator==0.9.0",
     "openapi-spec-validator==0.9.0",
     # Version should match with opentelemetry subdependency:
     "opentelemetry-api==1.45.2",
@@ -106,7 +107,7 @@ source-include = ["src/templates/**", "src/manage.py", "src/initialize_db.sh", "
 DJANGO_SETTINGS_MODULE = "tests.settings"
 minversion = "6.0"
 django_find_project = false
-pythonpath = "src"
+pythonpath = ["src", "."]
 testpaths = ["src/tests"]
 addopts = [
     "--nomigrations",
