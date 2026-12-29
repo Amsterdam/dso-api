@@ -19,6 +19,22 @@ jobs:
       OGC_BASE_URL: http://web:8000/v1/ogc/records
       DJANGO_SETTINGS_MODULE: tests.settings
       INITIALIZE_DYNAMIC_VIEWSETS: true
+      AZURE_APPI_AUDIT_CONNECTION_STRING: ""
+      AZURE_APPI_CONNECTION_STRING: ""
+      OAUTH_CLIENT_ID: ""
+      OAUTH_CLIENT_ID_ENTRA: ""
+      OAUTH_KEYCLOAK_URL: ""
+      OAUTH_KEYCLOAK_CLAIMS: ""
+      OAUTH_ENTRA_URL: ""
+      OAUTH_ENTRA_CLAIMS: ""
+      PUB_JWKS: ""
+      OAUTH_URL: ""
+      OAUTH_AUTHORITY_ENTRA: ""
+      CLOUD_ENV: ""
+      DATAPUNT_API_URL: ""
+      APIKEY_ENABLED: ""
+      DATASETS_LIST: ""
+      DATASETS_EXCLUDE: ""
     steps:
     - name: Checkout
       uses: actions/checkout@v7
