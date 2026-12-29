@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14, <4.0"
 
 [[package]]
@@ -929,6 +929,7 @@ dependencies = [
     { name = "more-itertools" },
     { name = "msal" },
     { name = "numpy" },
+    { name = "openapi-schema-validator" },
     { name = "openapi-spec-validator" },
     { name = "opentelemetry-api" },
     { name = "opentelemetry-instrumentation-psycopg" },
@@ -1006,6 +1007,7 @@ requires-dist = [
     { name = "more-itertools", specifier = "==11.1.0" },
     { name = "msal", specifier = "==1.39.0" },
     { name = "numpy", specifier = "==2.5.5" },
+    { name = "openapi-schema-validator", specifier = "==0.9.0" },
     { name = "openapi-spec-validator", specifier = "==0.9.0" },
     { name = "opentelemetry-api", specifier = "==1.45.2" },
     { name = "opentelemetry-instrumentation-psycopg", specifier = "==0.66b2" },

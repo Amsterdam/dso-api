@@ -1,4 +1,17 @@
 import pytest
+from openapi_schema_validator import OAS30Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT4
+
+
+def validate_ogc_response(api_client, response, schema_name):
+    definition = api_client.get("/v1/ogc/records/api").json()
+    registry = Registry().with_resource(
+        "urn:ogc:api", Resource.from_contents(definition, default_specification=DRAFT4)
+    )
+    OAS30Validator(
+        {"$ref": f"urn:ogc:api#/components/schemas/{schema_name}"}, registry=registry
+    ).validate(response.json())
 
 
 @pytest.mark.django_db
@@ -92,6 +105,8 @@ class TestOGCRecordsCollectionDetailView:
             ],
             "license": "CC0 1.0",
         }
+        assert response["Content-Type"] == "application/ogc-catalog+json"
+        validate_ogc_response(api_client, response, "catalog")
 
 
 @pytest.mark.django_db
@@ -101,7 +116,11 @@ class TestOGCRecordsCollectionItemsView:
         response = api_client.get(ogc_url)
         json = response.json()
         assert response.status_code == 200, response.content
-        assert json["features"][0]["properties"]["id"] == "afvalwegingen_v1"
+        assert json["features"][0]["id"] == "afvalwegingen_v1"
+        assert json["features"][0]["geometry"] is None
+        assert json["features"][0]["links"][2]["rel"] == "v1"
+        assert response["Content-Type"] == "application/geo+json"
+        validate_ogc_response(api_client, response, "records")
 
 
 @pytest.mark.django_db
@@ -110,47 +129,33 @@ class TestOGCRecordDetailView:
         ogc_url = "/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1"
         response = api_client.get(ogc_url)
         assert response.status_code == 200, response.content
-        assert response.data == {
-            "type": "FeatureCollection",
-            "features": [
-                (
-                    {
-                        "id": "afvalwegingen_v1",
-                        "type": "Feature",
-                        "conformsTo": [
-                            "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"
-                        ],
-                        "geometry": "",
-                        "properties": {
-                            "type": "dataset",
-                            "title": "afvalwegingen",
-                            "language": {"code": "nl", "name": "Dutch (Netherlands)"},
-                        },
-                        "links": [
-                            {
-                                "rel": "self",
-                                "type": "application/geo+json",
-                                "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
-                            },
-                            {
-                                "rel": "collection",
-                                "type": "application/ogc-catalog+json",
-                                "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
-                            },
-                            {
-                                "rel": "WFS",
-                                "type": "application/xml",
-                                "href": "http://testserver/v1/wfs/afvalwegingen/v1?service=WFS&request=GetCapabilities",
-                            },
-                        ],
-                    },
-                )
-            ],
+        assert response.json() == {
+            "id": "afvalwegingen_v1",
+            "type": "Feature",
+            "conformsTo": ["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"],
+            "geometry": None,
+            "properties": {
+                "type": "dataset",
+                "title": "afvalwegingen",
+                "language": {"code": "nl", "name": "Dutch (Netherlands)"},
+            },
             "links": [
                 {
                     "rel": "self",
                     "type": "application/geo+json",
                     "href": "http://testserver/v1/ogc/records/collections/afvalwegingen/items/afvalwegingen_v1",
-                }
+                },
+                {
+                    "rel": "collection",
+                    "type": "application/ogc-catalog+json",
+                    "href": "http://testserver/v1/ogc/records/collections/afvalwegingen",
+                },
+                {
+                    "rel": "WFS",
+                    "type": "application/xml",
+                    "href": "http://testserver/v1/wfs/afvalwegingen/v1?service=WFS&request=GetCapabilities",
+                },
             ],
         }
+        assert response["Content-Type"] == "application/geo+json"
+        validate_ogc_response(api_client, response, "record")

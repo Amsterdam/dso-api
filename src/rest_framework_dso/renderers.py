@@ -645,6 +645,13 @@ class OGCCatalogRenderer(JSONRenderer):
     format = "ogc-catalog"
 
 
+class OGCRecordRenderer(JSONRenderer):
+    """Render pre-built OGC records without restructuring their GeoJSON fields."""
+
+    media_type = "application/geo+json"
+    format = "geojson"
+
+
 class OGCRecordsHTMLRenderer(TemplateHTMLRenderer):
     def get_template_context(self, data, renderer_context):
         context = super().get_template_context(data, renderer_context)

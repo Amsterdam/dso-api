@@ -8,8 +8,8 @@ from rest_framework.views import APIView
 
 from dso_api.dynamic_api.datasets import get_active_datasets
 from rest_framework_dso.renderers import (
-    GeoJSONRenderer,
     OGCCatalogRenderer,
+    OGCRecordRenderer,
     OGCRecordsHTMLRenderer,
     OpenAPIRenderer,
 )
@@ -350,7 +350,7 @@ class OGCRecordsCollectionDetailView(APIView):
 class OGCRecordsCollectionItemsView(APIView):
     """Shows a JSON page with an overview of record collection items."""
 
-    renderer_classes = [GeoJSONRenderer, JSONRenderer]
+    renderer_classes = [OGCRecordRenderer, JSONRenderer]
     name = "Collection Items"
 
     @cached_property
@@ -378,7 +378,7 @@ class OGCRecordsCollectionItemsView(APIView):
                 {
                     "id": f"{ds.schema.id}_{version}",
                     "type": "Feature",
-                    "geometry": "",
+                    "geometry": None,
                     "properties": {
                         "type": "dataset",
                         "title": ds.schema.title or ds.name,
@@ -405,13 +405,13 @@ class OGCRecordsCollectionItemsView(APIView):
                 }
             )
 
-        return Response(items)
+        return Response({"type": "FeatureCollection", "features": items})
 
 
 class OGCRecordDetailView(APIView):
     """A JSON page for a single OGC record (datasetversion)."""
 
-    renderer_classes = [JSONRenderer]
+    renderer_classes = [OGCRecordRenderer, JSONRenderer]
     name = "Record"
 
     @cached_property
@@ -443,21 +443,13 @@ class OGCRecordDetailView(APIView):
         )
 
         return Response(
-            {
-                "type": "FeatureCollection",
-                "features": [
-                    self.build_record(
-                        ds=ds,
-                        version=dataset_version,
-                        record_url=record_url,
-                        collection_url=collection_url,
-                        wfs_url=wfs_url,
-                    )
-                ],
-                "links": [
-                    {"rel": "self", "type": "application/geo+json", "href": record_url},
-                ],
-            }
+            self.build_record(
+                ds=ds,
+                version=dataset_version,
+                record_url=record_url,
+                collection_url=collection_url,
+                wfs_url=wfs_url,
+            )
         )
 
     def build_record(self, ds, version, record_url, collection_url, wfs_url):
@@ -471,31 +463,27 @@ class OGCRecordDetailView(APIView):
         if ds.schema.get("dateCreated"):
             properties["created"] = ds.schema.get("dateCreated")
 
-        return (
-            {
-                "id": f"{ds.schema.id}_{version}",
-                "type": "Feature",
-                "conformsTo": [
-                    "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"
-                ],
-                "geometry": "",
-                "properties": properties,
-                "links": [
-                    {
-                        "rel": "self",
-                        "type": "application/geo+json",
-                        "href": record_url,
-                    },
-                    {
-                        "rel": "collection",
-                        "type": "application/ogc-catalog+json",
-                        "href": collection_url,
-                    },
-                    {
-                        "rel": "WFS",
-                        "type": "application/xml",
-                        "href": wfs_url,
-                    },
-                ],
-            },
-        )
+        return {
+            "id": f"{ds.schema.id}_{version}",
+            "type": "Feature",
+            "conformsTo": ["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"],
+            "geometry": None,
+            "properties": properties,
+            "links": [
+                {
+                    "rel": "self",
+                    "type": "application/geo+json",
+                    "href": record_url,
+                },
+                {
+                    "rel": "collection",
+                    "type": "application/ogc-catalog+json",
+                    "href": collection_url,
+                },
+                {
+                    "rel": "WFS",
+                    "type": "application/xml",
+                    "href": wfs_url,
+                },
+            ],
+        }
