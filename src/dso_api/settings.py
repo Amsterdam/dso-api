@@ -112,7 +112,7 @@ if DEBUG:
         "debug_toolbar",
         "django_extensions",
     ]
-    MIDDLEWARE.insert(1, "debug_toolbar.middleware.DebugToolbarMiddleware")
+    MIDDLEWARE.insert(2, "debug_toolbar.middleware.DebugToolbarMiddleware")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
