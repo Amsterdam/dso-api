@@ -18,7 +18,7 @@ wheels = [
 
 [[package]]
 name = "amsterdam-schema-tools"
-version = "9.14.11"
+version = "9.14.11.post1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -30,7 +30,7 @@ dependencies = [
     { name = "jsonpath-rw" },
     { name = "jsonschema", extra = ["format"] },
     { name = "mappyfile" },
-    { name = "meteorjson", extra = ["orjson"] },
+    { name = "meteorjson" },
     { name = "more-ds" },
     { name = "more-itertools" },
     { name = "pg-grant" },
@@ -43,9 +43,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "sqlparse" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/1b/57ebcc226e17368c61e06ef32819762a3a405e2571610595a4baa4241b47/amsterdam_schema_tools-9.14.11.tar.gz", hash = "sha256:4b6b81f7d30d4da17d5bdab815efd39705f89d0e4e32b366c8045bdb556a56d5", size = 160543, upload-time = "2026-12-23T15:12:15.375Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/22/880ee5d5d955b51b23d5a1f0e122a62f5b2c88d41f9a0792ff0081466c4b/amsterdam_schema_tools-9.14.11.post1.tar.gz", hash = "sha256:7043332375b3a2d3dcf0e31fe26b8b6f21cfb465e02d67d0808639c0ec124ff9", size = 160601, upload-time = "2026-12-29T14:47:15.989Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/4c/c1bd8cb2f651a38e030bf3ee5b328ce311dd0497c0607a4b556617f406a9/amsterdam_schema_tools-9.14.11-py3-none-any.whl", hash = "sha256:c5c016e6d701caec2a183626618a0c1809ec05bcc815bdf981ff3033cc4429b0", size = 202348, upload-time = "2026-12-23T15:12:13.24Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/4d/52adc0246d775ce2c7d0852c986b7b1f45f8e1f41b4875c65955ddddc3bb/amsterdam_schema_tools-9.14.11.post1-py3-none-any.whl", hash = "sha256:25381b8c3f091318c18e2583345dadbe74444725f1c8b6675d6238fa6fb174d0", size = 202435, upload-time = "2026-12-29T14:47:13.81Z" },
 ]
 
 [package.optional-dependencies]
@@ -948,7 +948,7 @@ orjson = [
 
 [package.metadata]
 requires-dist = [
-    { name = "amsterdam-schema-tools", extras = ["django"], specifier = "==9.14.11" },
+    { name = "amsterdam-schema-tools", extras = ["django"], specifier = "==9.14.11.post1" },
     { name = "azure-identity", specifier = "==1.27.1" },
     { name = "azure-monitor-opentelemetry", specifier = "==1.8.13" },
     { name = "bandit", specifier = "==1.9.4" },
